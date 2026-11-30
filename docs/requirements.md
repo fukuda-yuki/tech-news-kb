@@ -1,6 +1,6 @@
 # 要件定義: tech-news-kb
 
-最終更新: 2026-11-30
+最終更新: 2026-12-01
 
 ## 1. 目的
 
@@ -140,6 +140,9 @@ model: "claude-haiku-5-5"
   - 1 本にまとめる理由：`GITHUB_TOKEN` で行った push は別のワークフローを起動しないため
   - permissions：`contents: write`（collect の commit）、`pages: write` と `id-token: write`（deploy）
   - `concurrency` で同時実行を防ぐ
+  - 仮決め：`collect` が失敗した回（API キー未登録など）は `build` / `deploy` もしない。記事が 0 件でも `state/` が変われば commit する
+  - 仮決め：モデルを変えたいときは Actions の Variables に `CLAUDE_MODEL` を置く（なければ既定のモデル）
+  - 仮決め：Hugo のバージョンはワークフローの `HUGO_VERSION` で固定し、ローカルと揃える
 - GitHub Pages：Settings → Pages → Source を「GitHub Actions」にする
 - リポジトリの公開範囲：GitHub Free では Pages を使えるのは public リポジトリだけ。GitHub Pro 以上なら private リポジトリのままサイトを公開できる
 

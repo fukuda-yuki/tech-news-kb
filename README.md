@@ -4,7 +4,7 @@
 
 ## 状態
 
-collector（フィードの収集・要約・Markdown 出力）、Hugo サイト（新着、カテゴリ・技術・ソース・月別の一覧、索引、記事ページ）、トップページの全文検索（Pagefind。カテゴリ・技術・ソースで絞り込み可）まで実装済みです。自動実行（GitHub Actions）はこれから作ります。実装は `docs/requirements.md` と `CLAUDE.md` をもとに Claude Code で進めます。
+collector（フィードの収集・要約・Markdown 出力）、Hugo サイト（新着、カテゴリ・技術・ソース・月別の一覧、索引、記事ページ）、トップページの全文検索（Pagefind。カテゴリ・技術・ソースで絞り込み可）、毎日の自動実行と公開（GitHub Actions）まで実装済みです。実装は `docs/requirements.md` と `CLAUDE.md` をもとに Claude Code で進めます。
 
 ためしに動かす（Claude API は呼ばず、ダミーの要約で `build/dry-run/articles/` に出力し、サイトをプレビューします）：
 
@@ -23,7 +23,7 @@ npx pagefind --site build/serve
 python -m http.server 8765 --directory build/serve
 ```
 
-## 構成（予定）
+## 構成
 
 ```text
 .
@@ -40,10 +40,13 @@ python -m http.server 8765 --directory build/serve
 └── .github/workflows/update.yml
 ```
 
-## セットアップ（実装後）
+## セットアップ
 
-1. Actions secret に `ANTHROPIC_API_KEY` を登録する（Max プランの月額 API クレジットをリンクした Console 組織のキー）
+自動実行は `.github/workflows/update.yml` です。毎日 06:00（日本時間）に記事を集めて commit し、サイトを作り直して公開します。`main` に変更を入れたときは、収集はせずサイトだけ作り直します。
+
+1. Actions secret に `ANTHROPIC_API_KEY` を登録する（Max プランの月額 API クレジットをリンクした Console 組織のキー）。未登録のまま動くと、収集の段階で「ANTHROPIC_API_KEY が設定されていません」と出て止まります
 2. Settings → Pages → Source を「GitHub Actions」にする
 3. Actions から `update` ワークフローを手動実行して、動作を確認する
+4. （任意）モデルを変えたいときは Settings → Secrets and variables → Actions → Variables に `CLAUDE_MODEL` を置く
 
 GitHub Free では Pages を使えるのは public リポジトリだけです。GitHub Pro 以上なら private のままサイトを公開できます。
