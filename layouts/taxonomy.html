@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{- /* 技術は名前順、カテゴリとソースは件数順 */ -}}
+  {{ $terms := .Data.Terms.ByCount }}
+  {{ if eq .Data.Plural "technologies" }}{{ $terms = .Data.Terms.Alphabetical }}{{ end }}
+  {{ partial "term-list.html" $terms }}
+{{ end }}

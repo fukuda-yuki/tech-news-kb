@@ -1,0 +1,28 @@
+baseURL = 'https://fukuda-yuki.github.io/tech-news-kb/'
+title = '技術ニュース KB'
+defaultContentLanguage = 'ja'
+# 「C#」「.NET」などの表記をそのまま見出しに使う
+capitalizeListTitles = false
+pluralizeListTitles = false
+# 要約の自動抽出で日本語を正しく数える
+hasCJKLanguage = true
+# フィードには公開日が少し先の記事もある（例：Insiders のリリースノート）。収集済みなら表示する
+buildFuture = true
+# 検索エンジンにはインデックスさせない（static/robots.txt と noindex メタタグ）
+disableKinds = ['sitemap', 'rss']
+
+[languages.ja]
+label = '日本語'
+locale = 'ja-JP'
+weight = 1
+
+[pagination]
+pagerSize = 20
+
+[taxonomies]
+category = 'categories'
+technology = 'technologies'
+source = 'sources'
+
+[markup.goldmark.renderer]
+unsafe = false

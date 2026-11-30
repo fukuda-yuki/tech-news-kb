@@ -58,6 +58,9 @@ def render(article: Article) -> str:
         "",
         article.summary,
         "",
+        # Hugo の一覧に出す抜粋（.Summary）を要約の段落だけにする
+        "<!--more-->",
+        "",
     ]
     if article.key_points:
         lines += ["## 要点", ""]
@@ -76,8 +79,21 @@ def article_path(out_dir: Path, article: Article) -> Path:
 def write(out_dir: Path, article: Article) -> Path:
     path = article_path(out_dir, article)
     path.parent.mkdir(parents=True, exist_ok=True)
+    ensure_section_indexes(out_dir, article.date)
     path.write_text(render(article), encoding="utf-8", newline="\n")
     return path
+
+
+def ensure_section_indexes(out_dir: Path, date: datetime) -> None:
+    """年・月のフォルダに _index.md を置き、Hugo の月別ページ（セクション）にする。"""
+    local = date.astimezone(JST)
+    year_dir = out_dir / f"{local:%Y}"
+    month_dir = year_dir / f"{local:%m}"
+    for folder, title in ((year_dir, f"{local.year}年"), (month_dir, f"{local.year}年{local.month}月")):
+        index = folder / "_index.md"
+        if not index.exists():
+            folder.mkdir(parents=True, exist_ok=True)
+            index.write_text(f"---\ntitle: {_q(title)}\n---\n", encoding="utf-8", newline="\n")
 
 
 def existing_ids(out_dir: Path) -> set[str]:

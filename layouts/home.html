@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <h1 class="visually-hidden">{{ site.Title }}</h1>
+  <div id="search" class="search" data-pagefind-ignore></div>
+  <h2 class="list-heading">新着</h2>
+  {{ $pager := .Paginate (where site.RegularPages "Section" "articles").ByDate.Reverse }}
+  {{ partial "article-list.html" $pager.Pages }}
+  {{ partial "pager.html" $pager }}
+{{ end }}

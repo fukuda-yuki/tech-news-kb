@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ block "head" . }}{{ end }}
+</head>
+<body>
+  <header class="site-header" data-pagefind-ignore>
+    <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav class="site-nav" aria-label="サイト内">
+      {{ $current := . }}
+      {{ range slice
+          (dict "path" "/" "label" "新着")
+          (dict "path" "/categories" "label" "カテゴリ")
+          (dict "path" "/technologies" "label" "技術")
+          (dict "path" "/sources" "label" "ソース")
+          (dict "path" "/articles" "label" "月別")
+          (dict "path" "/sakuin" "label" "索引")
+      }}
+        {{ $label := .label }}
+        {{ with site.GetPage .path }}
+          {{ $active := or (eq $current .) (and (not .IsHome) ($current.IsDescendant .)) }}
+          <a href="{{ .RelPermalink }}"{{ if $active }} aria-current="page"{{ end }}>{{ $label }}</a>
+        {{ end }}
+      {{ end }}
+    </nav>
+  </header>
+  <main class="site-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer" data-pagefind-ignore>
+    <p>記事の要約は Claude による自動生成です。正確な内容は元記事で確認してください。</p>
+  </footer>
+</body>
+</html>

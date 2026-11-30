@@ -1,0 +1,8 @@
+{{- /* タクソノミーの用語一覧。context は OrderedTaxonomy */ -}}
+<ul class="term-list">
+  {{ range . }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="count">{{ .Count }}</span></li>
+  {{ else }}
+    <li class="empty">まだありません。</li>
+  {{ end }}
+</ul>

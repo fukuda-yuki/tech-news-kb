@@ -3,7 +3,7 @@ from pathlib import Path
 
 import yaml
 
-from collector.writer import Article, article_path, render
+from collector.writer import Article, article_path, existing_ids, render, write
 
 
 def make_article(**overrides) -> Article:
@@ -62,3 +62,11 @@ def test_no_key_points_section_when_empty():
 def test_path_uses_jst_year_month():
     path = article_path(Path("out"), make_article())
     assert path.as_posix() == "out/2026/12/abcdef123456.md"
+
+
+def test_write_creates_month_section_indexes(tmp_path):
+    write(tmp_path, make_article())
+    assert "title: \"2026年\"" in (tmp_path / "2026/_index.md").read_text(encoding="utf-8")
+    assert "title: \"2026年12月\"" in (tmp_path / "2026/12/_index.md").read_text(encoding="utf-8")
+    # 記事 ID の判定には _index.md を含めない
+    assert existing_ids(tmp_path) == {"abcdef123456"}

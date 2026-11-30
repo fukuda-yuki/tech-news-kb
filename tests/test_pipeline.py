@@ -64,7 +64,8 @@ def test_second_run_creates_no_duplicates(tmp_path, taxonomy, sample_feed_xml):
     second = do_run(tmp_path, fetcher, DummySummarizer(taxonomy), taxonomy)
     assert second.written == []
     assert second.skipped_existing == 2
-    assert len(list((tmp_path / "articles").rglob("*.md"))) == 2
+    articles = [p for p in (tmp_path / "articles").rglob("*.md") if not p.name.startswith("_")]
+    assert len(articles) == 2
 
 
 def test_limit_defers_the_rest(tmp_path, taxonomy, sample_feed_xml):

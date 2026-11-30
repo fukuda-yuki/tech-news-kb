@@ -4,13 +4,14 @@
 
 ## 状態
 
-collector（フィードの収集・要約・Markdown 出力）まで実装済みです。サイト（Hugo）、検索（Pagefind）、自動実行（GitHub Actions）はこれから作ります。実装は `docs/requirements.md` と `CLAUDE.md` をもとに Claude Code で進めます。
+collector（フィードの収集・要約・Markdown 出力）と Hugo サイト（新着、カテゴリ・技術・ソース・月別の一覧、索引、記事ページ）まで実装済みです。検索（Pagefind）と自動実行（GitHub Actions）はこれから作ります。実装は `docs/requirements.md` と `CLAUDE.md` をもとに Claude Code で進めます。
 
-ためしに動かす（Claude API は呼ばず、ダミーの要約で `build/dry-run/articles/` に出力します）：
+ためしに動かす（Claude API は呼ばず、ダミーの要約で `build/dry-run/articles/` に出力し、サイトをプレビューします）：
 
 ```bash
 pip install -r requirements.txt
 python -m collector --dry-run
+hugo server --config hugo.toml,hugo.dryrun.toml
 ```
 
 ## 構成（予定）

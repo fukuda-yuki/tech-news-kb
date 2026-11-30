@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <p class="lead">技術タグを A→Z、五十音の順に並べています。数字は記事の件数です。</p>
+
+  <section>
+    <h2>技術</h2>
+    {{ partial "term-list.html" site.Taxonomies.technologies.Alphabetical }}
+  </section>
+
+  <section>
+    <h2>カテゴリ</h2>
+    {{ partial "term-list.html" site.Taxonomies.categories.ByCount }}
+  </section>
+
+  <section>
+    <h2>ソース</h2>
+    {{ partial "term-list.html" site.Taxonomies.sources.ByCount }}
+  </section>
+{{ end }}

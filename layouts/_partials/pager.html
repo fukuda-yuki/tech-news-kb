@@ -1,0 +1,8 @@
+{{- /* ページ送り。context は Paginator */ -}}
+{{ if gt .TotalPages 1 }}
+  <nav class="pager" aria-label="ページ送り" data-pagefind-ignore>
+    {{ if .HasPrev }}<a href="{{ .Prev.URL }}" rel="prev">← 新しい記事</a>{{ else }}<span></span>{{ end }}
+    <span class="pager-status">{{ .PageNumber }} / {{ .TotalPages }}</span>
+    {{ if .HasNext }}<a href="{{ .Next.URL }}" rel="next">古い記事 →</a>{{ else }}<span></span>{{ end }}
+  </nav>
+{{ end }}

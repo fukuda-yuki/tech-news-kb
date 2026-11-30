@@ -1,0 +1,11 @@
+# collector --dry-run の出力（build/dry-run/articles）を content/articles に重ねてプレビューする設定。
+#   hugo server --config hugo.toml,hugo.dryrun.toml
+# mounts を書くと content の既定のマウントが外れるので、content 自体も書き直している。
+
+[[module.mounts]]
+source = 'content'
+target = 'content'
+
+[[module.mounts]]
+source = 'build/dry-run/articles'
+target = 'content/articles'

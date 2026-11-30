@@ -1,0 +1,16 @@
+{{- /* 記事一覧。context はページのコレクション */ -}}
+<ul class="article-list">
+  {{ range . }}
+    <li class="article-item">
+      <div class="article-meta">
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+        {{ range .GetTerms "sources" }}<span class="source">{{ .LinkTitle }}</span>{{ end }}
+        {{ range .GetTerms "categories" }}<span class="chip">{{ .LinkTitle }}</span>{{ end }}
+      </div>
+      <a class="article-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      <p class="article-summary">{{ .Summary | plainify | truncate 110 }}</p>
+    </li>
+  {{ else }}
+    <li class="empty">記事はまだありません。</li>
+  {{ end }}
+</ul>
