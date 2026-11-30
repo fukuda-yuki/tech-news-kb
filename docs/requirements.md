@@ -80,6 +80,7 @@ GitHub Actions（毎日 06:00 JST）
   - その記事はスキップする。ファイルを作らないので、次回の実行で自動的に再試行される
   - クレジット不足などで連続して失敗したら、その回の LLM 呼び出しを打ち切り、成功した分だけ commit する
 - 認証は Actions secret `ANTHROPIC_API_KEY`（Max プランの月額 API クレジットをリンクした Console 組織のキー）。この用途専用のワークスペースとキーを作るのが望ましい
+- Claude API は Python スクリプトから anthropic SDK で直接呼ぶ。Claude Code GitHub Action（`anthropics/claude-code-action`）は月額 API クレジットの対象外なので、要約処理には使わない
 
 ## 6. データ形式
 
