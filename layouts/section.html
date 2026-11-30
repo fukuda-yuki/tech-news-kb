@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ if .Sections }}
+    {{- /* /articles/ と年のページ：月ごとの件数とリンク */ -}}
+    {{ $years := slice . }}
+    {{ if .Parent.IsHome }}{{ $years = .Sections }}{{ end }}
+    {{ range sort $years "Path" "desc" }}
+      <section class="year">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .RegularPagesRecursive }}</span></h2>
+        <ul class="term-list">
+          {{ range sort .Sections "Path" "desc" }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .RegularPages }}</span></li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ else }}
+      <p class="empty">記事はまだありません。</p>
+    {{ end }}
+  {{ else }}
+    {{- /* 月のページ：記事一覧 */ -}}
+    {{ $pager := .Paginate .RegularPages.ByDate.Reverse }}
+    {{ partial "article-list.html" $pager.Pages }}
+    {{ partial "pager.html" $pager }}
+  {{ end }}
+{{ end }}

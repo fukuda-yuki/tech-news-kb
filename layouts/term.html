@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <p class="breadcrumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+  <h1>{{ .Title }} <span class="count">{{ len .Pages }}</span></h1>
+  {{ $pager := .Paginate .Pages.ByDate.Reverse }}
+  {{ partial "article-list.html" $pager.Pages }}
+  {{ partial "pager.html" $pager }}
+{{ end }}

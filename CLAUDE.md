@@ -55,8 +55,14 @@ Windows では `python` / `pytest` を `.venv/Scripts/python` / `.venv/Scripts/p
 - `python -m collector --dry-run`：LLM を呼ばずダミー要約で `build/dry-run/articles/` に出力（`state/` は更新しない）。`--feed <id>` で 1 フィードだけ、`--limit N` で件数上限
 - `python -m collector`：本番。`ANTHROPIC_API_KEY` が必要。`content/articles/` と `state/` を更新する
 - `pytest`（1 件だけ：`pytest tests/test_pipeline.py::test_second_run_creates_no_duplicates`）
-- `hugo server`（未実装）
-- `hugo && npx pagefind --site public`（未実装）
+- `hugo server --config hugo.toml,hugo.dryrun.toml`：dry-run の出力を重ねてプレビュー（`hugo.dryrun.toml` が `build/dry-run/articles` を `content/articles` にマウント）。`.claude/launch.json` の `hugo-dryrun` でも起動できる
+- `hugo`：本番の記事だけでビルド
+- `hugo && npx pagefind --site public`（Pagefind は未実装）
+
+Hugo の要点：
+- テンプレートは新方式（`layouts/baseof.html`, `home.html`, `page.html`, `section.html`, `taxonomy.html`, `term.html`, 部品は `layouts/_partials/`）。索引は `layouts/sakuin/section.html`
+- 月別ページは `content/articles/YYYY/MM/` のセクション。collector が記事を書くときに年・月の `_index.md` も作る
+- `.NET` の用語ページは `public/technologies/.net/` になる。`actions/upload-pages-artifact` は既定でドット始まりのフォルダを除くので、`include-hidden-files: true` が必要
 
 collector の中身：`pipeline.py` が流れ全体、`fetch.py` が取得、`summarize.py` が Claude 呼び出し（structured outputs で JSON を固定）、`classify.py` が taxonomy 検証、`writer.py` が Markdown 出力、`state.py` が `state/*.json`。
 
