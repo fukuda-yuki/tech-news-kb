@@ -11,3 +11,6 @@ __pycache__/
 
 # Local secrets
 .env
+
+# Claude Code (personal overrides)
+.claude/settings.local.json

@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 技術ニュースの RSS/Atom を毎日集め、Claude API で日本語要約・分類して Markdown に保存し、静的サイト（一覧・索引・全文検索）として公開するリポジトリ。
 
 ## 要件
@@ -7,6 +9,22 @@
 - 要件は `docs/requirements.md` が正。迷ったらそこに戻る
 - 要件と食い違う変更をするときは、先に `docs/requirements.md` を更新してから実装する
 - 「やらないこと」（§2）に入っているものは作らない
+- §12 の未決事項は仮決めで進めてよい。仮決めした内容は `docs/requirements.md` に「仮決め」と書いて残す
+
+## 全体像
+
+```text
+config/feeds.yml ─┐
+                  ├─ collector (Python) ─ Claude API ─→ content/articles/YYYY/MM/<id>.md
+config/taxonomy.yml┘        │                              │
+                            └→ state/tag-candidates.json   └→ Hugo → public/ → Pagefind → GitHub Pages
+```
+
+- collector がこのリポジトリの Markdown を作り、それが正本。サイトは Markdown から毎回まるごと生成する
+- 重複判定はファイルの有無だけで行う：正規化 URL の SHA-256 先頭 12 桁が記事 ID。LLM が失敗した記事はファイルを作らないので、次回自動で再試行される
+- `categories` / `technologies` / `sources` は Hugo のタクソノミー。一覧ページと索引はここから生成される。`sources` はフィード定義から決め、LLM には判定させない
+- `aliases` は collector 側で正式名に置き換えてから front matter に書く
+- ワークフローは `.github/workflows/update.yml` の 1 本（collect → build → deploy）。`GITHUB_TOKEN` の push は別ワークフローを起動しないため分けない
 
 ## 実装の進め方
 
@@ -26,6 +44,7 @@
 - Hugo の front matter では `url` が予約語なので、元記事の URL は `source_url` に入れる
 - 記事本文はリポジトリに保存しない。要約は原文の直訳にしない
 - 分類は `config/taxonomy.yml` の値だけを使う。リストにない値は捨て、技術名の候補は `state/tag-candidates.json` に記録するだけにする
+- テストでは Claude API の呼び出しをモックにする
 - ライブラリや GitHub Actions の使い方は、書く前に最新のドキュメントで確認する
 
 ## よく使うコマンド
@@ -35,7 +54,41 @@
 - `python -m collector --dry-run`
 - `hugo server`
 - `hugo && npx pagefind --site public`
-- `pytest`
+- `pytest`（1 件だけ：`pytest tests/test_x.py::test_name`）
+
+ローカル環境（2026-11-30 時点）：Python は 3.14 のみ、Hugo は未インストール。Actions 側は 3.12 で動かす。
+
+## オーナーとの進め方
+
+オーナーは内部の技術詳細を知らない前提で、最初の利用者でもある。
+
+- オーナーが読むもの（返答、質問、Issue、PR、`docs/`）は平易な日本語で書く。識別子・コマンド・ファイル名は英語のまま
+- 何ができるようになるかを先に書き、作り方は後に書く。技術用語には短い説明を添える
+- 内部の設計判断はオーナーに戻さず自分で決め、何を選んだかを一行で報告する
+- 長い作業では、何をしているかを節目ごとに一行で伝える。最後は「わかったこと・やったこと・次にやること（推奨 1 つと代替案）」で締める
+- 頼まれていない変更は分けて報告する。決まったことと未決のことを分けて書く
+- 失敗や確認できなかったことも報告する。同じ失敗を同じやり方で繰り返さない
+
+### 自分で決めて進めてよいこと
+
+元に戻せるものは確認せずに進める。
+
+- git で戻せるリポジトリ内のファイル変更
+- ブランチ作成、commit、push、PR 作成、そして自分の PR のマージ（チェックが通り、コンフリクトがなければ）。マージは revert できるよう **merge commit** で行う（`gh pr merge --merge --delete-branch`）。マージしたら返答で報告する
+- このリポジトリの Issue、ラベル、マイルストーン
+- 開発に必要なツールの導入（何を入れたかを報告する）
+
+作業の流れ：`main` から `feat/...` や `chore/...` のブランチを切る → commit → push → `gh pr create` → CI が通ったら（CI がまだない間はコンフリクトがなければ）マージ → `main` を pull。
+
+### 先に確認すること
+
+- git で戻せないファイル削除、force push、履歴の書き換え
+- お金がかかること、サービスやアカウントの登録（Anthropic Console のキー作成、Actions secret の登録を含む）
+- 製品の方向を変える判断（スコープ、収集対象の大幅な変更、公開範囲）
+
+### 提案
+
+気づいたことは持ち帰る。1 回の返答で提案は 3 つまで。各提案は「何を・なぜ・どのくらいの手間か」。方向やスコープが変わる提案は Issue にして番号を報告する。
 
 ## 技術ニュースについて質問されたとき
 
