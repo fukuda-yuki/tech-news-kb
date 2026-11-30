@@ -143,6 +143,7 @@ model: "claude-haiku-5-5"
   - 仮決め：`collect` が失敗した回（API キー未登録など）は `build` / `deploy` もしない。記事が 0 件でも `state/` が変われば commit する
   - 仮決め：モデルを変えたいときは Actions の Variables に `CLAUDE_MODEL` を置く（なければ既定のモデル）
   - 仮決め：Hugo のバージョンはワークフローの `HUGO_VERSION` で固定し、ローカルと揃える
+- 仮決め：PR の確認用に `.github/workflows/check.yml` を別に置く（pytest とサイトのビルド。公開・commit はしない）。収集から公開までの流れは `update.yml` の 1 本のまま
 - GitHub Pages：Settings → Pages → Source を「GitHub Actions」にする
 - リポジトリの公開範囲：GitHub Free では Pages を使えるのは public リポジトリだけ。GitHub Pro 以上なら private リポジトリのままサイトを公開できる
 
