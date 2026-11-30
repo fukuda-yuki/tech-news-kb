@@ -49,12 +49,16 @@ config/taxonomy.yml┘        │                              │
 
 ## よく使うコマンド
 
-実装後に実際のコマンドに更新すること。
+Windows では `python` / `pytest` を `.venv/Scripts/python` / `.venv/Scripts/python -m pytest` に読み替える。
 
-- `python -m collector --dry-run`
-- `hugo server`
-- `hugo && npx pagefind --site public`
-- `pytest`（1 件だけ：`pytest tests/test_x.py::test_name`）
+- `pip install -r requirements.txt`
+- `python -m collector --dry-run`：LLM を呼ばずダミー要約で `build/dry-run/articles/` に出力（`state/` は更新しない）。`--feed <id>` で 1 フィードだけ、`--limit N` で件数上限
+- `python -m collector`：本番。`ANTHROPIC_API_KEY` が必要。`content/articles/` と `state/` を更新する
+- `pytest`（1 件だけ：`pytest tests/test_pipeline.py::test_second_run_creates_no_duplicates`）
+- `hugo server`（未実装）
+- `hugo && npx pagefind --site public`（未実装）
+
+collector の中身：`pipeline.py` が流れ全体、`fetch.py` が取得、`summarize.py` が Claude 呼び出し（structured outputs で JSON を固定）、`classify.py` が taxonomy 検証、`writer.py` が Markdown 出力、`state.py` が `state/*.json`。
 
 ローカル環境（Windows）：Python 3.12 は `py -3.12`、仮想環境は `.venv`（`py -3.12 -m venv .venv` で作成、`.venv/Scripts/python` で実行）。既定の `python` は 3.14 なので使わない。Hugo v0.170.1 は winget で導入済み。
 
