@@ -56,7 +56,7 @@ config/taxonomy.yml┘        │                              │
 - `hugo && npx pagefind --site public`
 - `pytest`（1 件だけ：`pytest tests/test_x.py::test_name`）
 
-ローカル環境（2026-11-30 時点）：Python は 3.14 のみ、Hugo は未インストール。Actions 側は 3.12 で動かす。
+ローカル環境（Windows）：Python 3.12 は `py -3.12`、仮想環境は `.venv`（`py -3.12 -m venv .venv` で作成、`.venv/Scripts/python` で実行）。既定の `python` は 3.14 なので使わない。Hugo v0.170.1 は winget で導入済み。
 
 ## オーナーとの進め方
 
