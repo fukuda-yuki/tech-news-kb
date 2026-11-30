@@ -1,0 +1,34 @@
+# 収集対象のフィード
+# - id: 記事の feed_id に入る。英小文字とハイフンのみ
+# - enabled: false にすると一時停止
+# URL は初期値。実装時に取得できるか確認すること。
+
+settings:
+  max_items_per_run: 50   # 1 回の実行で要約する記事数の上限
+  lookback_days: 7        # 初回・フィード追加時に取り込む日数
+
+feeds:
+  - id: github-blog
+    name: GitHub Blog
+    url: https://github.blog/feed/
+    enabled: true
+
+  - id: github-changelog
+    name: GitHub Changelog
+    url: https://github.blog/changelog/feed/
+    enabled: true
+
+  - id: vscode-blog
+    name: VS Code Blog
+    url: https://code.visualstudio.com/feed.xml
+    enabled: true
+
+  - id: dotnet-blog
+    name: .NET Blog
+    url: https://devblogs.microsoft.com/dotnet/feed/
+    enabled: true
+
+  - id: visualstudio-blog
+    name: Visual Studio Blog
+    url: https://devblogs.microsoft.com/visualstudio/feed/
+    enabled: true

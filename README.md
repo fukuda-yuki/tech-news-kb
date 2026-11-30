@@ -1,0 +1,32 @@
+# tech-news-kb
+
+技術系ブログや Changelog の RSS/Atom を毎日集め、Claude API で日本語要約・分類して Markdown に保存し、カテゴリ別一覧・索引・全文検索つきの静的サイトとして公開するナレッジベースです。
+
+## 状態
+
+要件定義と設定の雛形だけがある段階です。実装は `docs/requirements.md` と `CLAUDE.md` をもとに Claude Code で進めます。
+
+## 構成（予定）
+
+```text
+.
+├── CLAUDE.md                 # Claude Code 向けの指示
+├── docs/requirements.md      # 要件定義
+├── config/
+│   ├── feeds.yml             # 収集対象のフィード
+│   └── taxonomy.yml          # カテゴリと技術タグの定義
+├── collector/                # 収集・要約スクリプト（Python）
+├── content/articles/         # 記事の Markdown（自動生成）
+├── layouts/                  # Hugo テンプレート
+├── state/                    # タグ候補などの状態ファイル
+├── hugo.toml
+└── .github/workflows/update.yml
+```
+
+## セットアップ（実装後）
+
+1. Actions secret に `ANTHROPIC_API_KEY` を登録する（Max プランの月額 API クレジットをリンクした Console 組織のキー）
+2. Settings → Pages → Source を「GitHub Actions」にする
+3. Actions から `update` ワークフローを手動実行して、動作を確認する
+
+GitHub Free では Pages を使えるのは public リポジトリだけです。GitHub Pro 以上なら private のままサイトを公開できます。

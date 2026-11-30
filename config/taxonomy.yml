@@ -1,0 +1,52 @@
+# 分類の定義
+# LLM はこのリストの中からだけ選ぶ。リストにない値は捨てられる。
+# 新しい技術名の候補は state/tag-candidates.json に記録されるので、
+# 必要なものを人がここに追加する。
+
+# 記事の種類（1 記事に 1 つ）
+categories:
+  - 新機能・アップデート
+  - プレビュー・実験的機能
+  - 非推奨・破壊的変更
+  - セキュリティ
+  - ハウツー・チュートリアル
+  - 事例・ベストプラクティス
+  - イベント・お知らせ
+  - 解説・考察
+
+# 記事が扱う技術・製品（1 記事に最大 5 つ）
+# aliases に書いた表記は name に置き換える
+technologies:
+  - name: GitHub Copilot
+    aliases: [Copilot, Copilot Chat, Copilot coding agent, Copilot CLI]
+  - name: GitHub Actions
+  - name: GitHub Advanced Security
+    aliases: [GHAS, Code scanning, Secret scanning, Dependabot]
+  - name: GitHub Codespaces
+    aliases: [Codespaces]
+  - name: GitHub（全般）
+    aliases: [GitHub Issues, GitHub Projects, Pull requests]
+  - name: VS Code
+    aliases: [Visual Studio Code]
+  - name: Visual Studio
+  - name: .NET
+    aliases: [ASP.NET Core, Blazor, .NET Aspire]
+  - name: C#
+  - name: TypeScript
+  - name: Python
+  - name: Azure
+  - name: Microsoft Foundry
+    aliases: [Azure AI Foundry]
+  - name: MCP
+    aliases: [Model Context Protocol]
+  - name: AI エージェント
+    aliases: [Agent, Agentic, エージェント]
+  - name: LLM・生成 AI
+    aliases: [LLM, Generative AI, 生成AI]
+  - name: Claude
+    aliases: [Anthropic]
+  - name: OpenAI
+    aliases: [GPT, ChatGPT, Azure OpenAI]
+  - name: セキュリティ全般
+  - name: 開発プロセス・DevOps
+    aliases: [DevOps, CI/CD]
