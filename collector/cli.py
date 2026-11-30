@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -52,6 +53,10 @@ def main(argv: list[str] | None = None) -> int:
         taxonomy = load_taxonomy(root / "config/taxonomy.yml")
     except (ConfigError, OSError) as e:
         log.error("設定を読み込めません: %s", e)
+        return 2
+
+    if not args.dry_run and not os.environ.get("ANTHROPIC_API_KEY"):
+        log.error("ANTHROPIC_API_KEY が設定されていません（Actions では secret に登録する）。試すだけなら --dry-run を使う")
         return 2
 
     out_dir = root / (args.out or (DRY_RUN_OUT if args.dry_run else DEFAULT_OUT))

@@ -1,0 +1,131 @@
+# 毎日フィードを集めて要約し（collect）、サイトを作り（build）、GitHub Pages に公開する（deploy）。
+# GITHUB_TOKEN で push しても別のワークフローは起動しないため、3 つのジョブを 1 本にまとめている。
+name: update
+
+on:
+  schedule:
+    - cron: "0 21 * * *" # 毎日 06:00 JST
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# 収集の commit とデプロイが重ならないよう 1 本ずつ流す。実行中のものは止めない
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Tokyo
+  HUGO_VERSION: 0.170.1
+  NODE_VERSION: 24
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  collect:
+    # main への push（人の変更）ではサイトを作り直すだけにする
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Collect and summarize
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Settings → Variables で CLAUDE_MODEL を置けば差し替えられる。空なら collector の既定
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+        run: python -m collector
+
+      - name: Commit new articles
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content/articles
+          if [ -d state ]; then git add -A state; fi
+          if git diff --cached --quiet; then
+            echo "新しい記事はありません"
+          else
+            count=$(git diff --cached --name-only --diff-filter=A -- 'content/articles/*.md' | grep -vc '/_index\.md$' || true)
+            git commit -q -m "chore: 記事を ${count} 件追加（$(date +%Y-%m-%d)）"
+            # 実行中に main が進んでいたら、その上に積み直してから push する
+            git pull --rebase -q origin main
+            git push -q origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: collect
+    # collect が成功したか、push で collect を飛ばしたときに作る
+    if: ${{ !cancelled() && needs.collect.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # collect が commit した場合はその版を使う
+          ref: ${{ needs.collect.outputs.sha || github.sha }}
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Install Hugo
+        run: |
+          mkdir -p "${HOME}/.local/hugo"
+          curl -sfL --output-dir "${RUNNER_TEMP}" -O "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -C "${HOME}/.local/hugo" -xf "${RUNNER_TEMP}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build site
+        run: hugo build --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Build search index
+        run: npx pagefind --site public
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+          # .NET の用語ページが public/technologies/.net/ にあるため、ドット始まりのフォルダも含める
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    # collect が skipped だと既定の条件では deploy まで飛ばされるので、build の結果だけを見る
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -61,6 +61,11 @@ Windows では `python` / `pytest` を `.venv/Scripts/python` / `.venv/Scripts/p
 - `hugo && npx pagefind --site public`：本番と同じ手順でサイトと検索インデックスを作る
 - 検索の確認：`hugo server` は Pagefind のインデックスを持たないので検索欄はエラーになる。サブパス込みで確かめるときは `hugo --config hugo.toml,hugo.dryrun.toml --baseURL http://localhost:8765/tech-news-kb/ -d build/serve/tech-news-kb && npx pagefind --site build/serve/tech-news-kb` の後、`.claude/launch.json` の `site-built` で `http://localhost:8765/tech-news-kb/` を開く
 
+ワークフローの要点：
+- `actionlint .github/workflows/update.yml` で書式を確かめる（winget の `rhysd.actionlint` で導入済み）
+- `collect` は schedule と dispatch のときだけ。`build` は collect の commit（`needs.collect.outputs.sha`）を checkout する。collect が skipped だと既定では deploy まで飛ばされるので、`build` / `deploy` は `!cancelled()` と前のジョブの結果で条件を書いている
+- Pages が有効でないと `actions/configure-pages` が失敗する
+
 Pagefind の要点：
 - 検索対象は記事ページだけ（`layouts/page.html` の `data-pagefind-body`）。絞り込みは `data-pagefind-filter` の「カテゴリ」「技術」「ソース」
 - UI は Component UI（`layouts/home.html`）。`type="module"` のスクリプトからは置き場所を自動検出できないので、`<pagefind-config>` の `bundle-path` と `base-url` をサブパス込みで渡している
