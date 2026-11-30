@@ -24,7 +24,7 @@ config/taxonomy.yml┘        │                              │
 - 重複判定はファイルの有無だけで行う：正規化 URL の SHA-256 先頭 12 桁が記事 ID。LLM が失敗した記事はファイルを作らないので、次回自動で再試行される
 - `categories` / `technologies` / `sources` は Hugo のタクソノミー。一覧ページと索引はここから生成される。`sources` はフィード定義から決め、LLM には判定させない
 - `aliases` は collector 側で正式名に置き換えてから front matter に書く
-- ワークフローは `.github/workflows/update.yml` の 1 本（collect → build → deploy）。`GITHUB_TOKEN` の push は別ワークフローを起動しないため分けない
+- ワークフローは `.github/workflows/update.yml` の 1 本（collect → build → deploy）。`GITHUB_TOKEN` の push は別ワークフローを起動しないため分けない。PR の確認だけは `check.yml`（pytest とサイトのビルド）で別に回す。2 つの `HUGO_VERSION` は揃える
 
 ## 実装の進め方
 

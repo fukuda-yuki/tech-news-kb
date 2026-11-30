@@ -1,5 +1,6 @@
 from datetime import datetime
 
+import httpx
 import yaml
 
 from collector import JST
@@ -134,3 +135,80 @@ def test_consecutive_failures_abort(tmp_path, taxonomy):
     result = do_run(tmp_path, FakeFetcher(xml), failing, taxonomy)
     assert result.aborted
     assert failing.calls == 3
+
+
+class MultiFeedFetcher:
+    """フィードごとに XML か例外を返す。"""
+
+    def __init__(self, by_feed, page_text=""):
+        self.by_feed = by_feed
+        self.page_text = page_text
+        self.feed_requests = []
+
+    def fetch_feed(self, feed):
+        self.feed_requests.append(feed.id)
+        value = self.by_feed[feed.id]
+        if isinstance(value, Exception):
+            raise value
+        return parse_feed(feed, value)
+
+    def fetch_article_text(self, url):
+        return self.page_text
+
+
+def run_feeds(tmp_path, feeds, fetcher, summarizer, **kw):
+    return run(
+        feeds_config=FeedsConfig(settings=Settings(), feeds=feeds),
+        taxonomy=kw.pop("taxonomy"),
+        fetcher=fetcher,
+        summarizer=summarizer,
+        out_dir=tmp_path / "articles",
+        feed_state=FeedState(tmp_path / "state/feeds.json"),
+        tag_candidates=TagCandidates(tmp_path / "state/tag-candidates.json"),
+        now=NOW,
+        **kw,
+    )
+
+
+def test_broken_feed_does_not_stop_others_and_disabled_feed_is_skipped(tmp_path, taxonomy, sample_feed_xml):
+    broken = Feed(id="broken", name="Broken", url="https://broken.example/feed")
+    paused = Feed(id="paused", name="Paused", url="https://paused.example/feed", enabled=False)
+    fetcher = MultiFeedFetcher({"broken": httpx.ConnectError("down"), "sample": sample_feed_xml})
+    result = run_feeds(tmp_path, [broken, paused, FEED], fetcher, DummySummarizer(taxonomy), taxonomy=taxonomy)
+    assert fetcher.feed_requests == ["broken", "sample"]
+    assert result.feed_errors == ["broken"]
+    assert len(result.written) == 2
+
+
+def test_same_article_in_two_feeds_is_written_once(tmp_path, taxonomy, sample_feed_xml):
+    mirror = Feed(id="mirror", name="Mirror", url="https://mirror.example/feed")
+    fetcher = MultiFeedFetcher({"sample": sample_feed_xml, "mirror": sample_feed_xml})
+    result = run_feeds(tmp_path, [FEED, mirror], fetcher, DummySummarizer(taxonomy), taxonomy=taxonomy)
+    assert len(result.written) == 2
+
+
+def test_feed_filter_limits_to_given_ids(tmp_path, taxonomy, sample_feed_xml):
+    other = Feed(id="other", name="Other", url="https://other.example/feed")
+    fetcher = MultiFeedFetcher({"sample": sample_feed_xml})
+    run_feeds(tmp_path, [FEED, other], fetcher, DummySummarizer(taxonomy), taxonomy=taxonomy, feed_ids=["sample"])
+    assert fetcher.feed_requests == ["sample"]
+
+
+class RecordingSummarizer(DummySummarizer):
+    def __init__(self, taxonomy):
+        super().__init__(taxonomy)
+        self.texts = {}
+
+    def summarize(self, title, url, text):
+        self.texts[title] = text
+        return super().summarize(title, url, text)
+
+
+def test_short_feed_text_is_replaced_by_article_page(tmp_path, taxonomy, sample_feed_xml):
+    page = "Article page body. " * 40
+    summarizer = RecordingSummarizer(taxonomy)
+    fetcher = MultiFeedFetcher({"sample": sample_feed_xml}, page_text=page)
+    run_feeds(tmp_path, [FEED], fetcher, summarizer, taxonomy=taxonomy)
+    assert summarizer.texts[".NET 11 Preview 1"] == page
+    # 本文が十分長い記事はフィードの本文のまま
+    assert summarizer.texts["Copilot agent mode in VS Code"].startswith("GitHub Copilot now supports")
