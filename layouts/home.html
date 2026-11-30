@@ -1,6 +1,22 @@
+{{ define "head" }}
+  {{- /* Pagefind が public/pagefind/ に生成する検索 UI。サイトが /tech-news-kb/ 配下でも動くよう relURL で参照する */ -}}
+  <link href="{{ "pagefind/pagefind-component-ui.css" | relURL }}" rel="stylesheet">
+  <script src="{{ "pagefind/pagefind-component-ui.js" | relURL }}" type="module"></script>
+{{ end }}
+
 {{ define "main" }}
   <h1 class="visually-hidden">{{ site.Title }}</h1>
-  <div id="search" class="search" data-pagefind-ignore></div>
+  <section class="search" aria-label="記事を検索" data-pagefind-ignore>
+    {{- /* type="module" のスクリプトからは置き場所を自動検出できず /pagefind/ を見に行くので、サブパス込みで明示する */}}
+    <pagefind-config bundle-path="{{ "pagefind/" | relURL }}" base-url="{{ site.Home.RelPermalink }}"></pagefind-config>
+    <pagefind-input></pagefind-input>
+    <details class="search-filters">
+      <summary>カテゴリ・技術・ソースで絞り込む</summary>
+      <pagefind-filter-pane></pagefind-filter-pane>
+    </details>
+    <pagefind-summary></pagefind-summary>
+    <pagefind-results></pagefind-results>
+  </section>
   <h2 class="list-heading">新着</h2>
   {{ $pager := .Paginate (where site.RegularPages "Section" "articles").ByDate.Reverse }}
   {{ partial "article-list.html" $pager.Pages }}

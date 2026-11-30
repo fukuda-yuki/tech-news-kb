@@ -17,3 +17,6 @@ __pycache__/
 
 # collector --dry-run の出力
 build/
+
+# Node（Pagefind）
+node_modules/

@@ -1,0 +1,11 @@
+{
+  "name": "tech-news-kb",
+  "private": true,
+  "description": "Hugo サイトの検索インデックスを Pagefind で作るための依存",
+  "scripts": {
+    "index": "pagefind --site public"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  }
+}

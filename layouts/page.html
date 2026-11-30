@@ -2,20 +2,21 @@
   <article class="article" data-pagefind-body>
     <h1 class="article-heading">{{ .Title }}</h1>
     {{ with .Params.original_title }}{{ if ne . $.Title }}<p class="original-title" lang="en">{{ . }}</p>{{ end }}{{ end }}
-    <dl class="article-facts">
+    {{- /* 見出しラベルは検索対象から外す。フィルターとメタ情報は data-pagefind-ignore の中でも拾われる */ -}}
+    <dl class="article-facts" data-pagefind-ignore>
       <dt>公開日</dt>
-      <dd><time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
+      <dd><time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}" data-pagefind-meta="date" data-pagefind-sort="date:{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
       {{ with .GetTerms "sources" }}
         <dt>ソース</dt>
-        <dd>{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</dd>
+        <dd>{{ range . }}<a href="{{ .RelPermalink }}" data-pagefind-filter="ソース">{{ .LinkTitle }}</a>{{ end }}</dd>
       {{ end }}
       {{ with .GetTerms "categories" }}
         <dt>カテゴリ</dt>
-        <dd>{{ range . }}<a class="chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</dd>
+        <dd>{{ range . }}<a class="chip" href="{{ .RelPermalink }}" data-pagefind-filter="カテゴリ">{{ .LinkTitle }}</a>{{ end }}</dd>
       {{ end }}
       {{ with .GetTerms "technologies" }}
         <dt>技術</dt>
-        <dd>{{ range . }}<a class="chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</dd>
+        <dd>{{ range . }}<a class="chip" href="{{ .RelPermalink }}" data-pagefind-filter="技術">{{ .LinkTitle }}</a>{{ end }}</dd>
       {{ end }}
     </dl>
     <div class="article-body">

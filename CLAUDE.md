@@ -57,7 +57,13 @@ Windows では `python` / `pytest` を `.venv/Scripts/python` / `.venv/Scripts/p
 - `pytest`（1 件だけ：`pytest tests/test_pipeline.py::test_second_run_creates_no_duplicates`）
 - `hugo server --config hugo.toml,hugo.dryrun.toml`：dry-run の出力を重ねてプレビュー（`hugo.dryrun.toml` が `build/dry-run/articles` を `content/articles` にマウント）。`.claude/launch.json` の `hugo-dryrun` でも起動できる
 - `hugo`：本番の記事だけでビルド
-- `hugo && npx pagefind --site public`（Pagefind は未実装）
+- `npm ci`：Pagefind（検索インデックス生成ツール、`package.json` でバージョン固定）を入れる
+- `hugo && npx pagefind --site public`：本番と同じ手順でサイトと検索インデックスを作る
+- 検索の確認：`hugo server` は Pagefind のインデックスを持たないので検索欄はエラーになる。サブパス込みで確かめるときは `hugo --config hugo.toml,hugo.dryrun.toml --baseURL http://localhost:8765/tech-news-kb/ -d build/serve/tech-news-kb && npx pagefind --site build/serve/tech-news-kb` の後、`.claude/launch.json` の `site-built` で `http://localhost:8765/tech-news-kb/` を開く
+
+Pagefind の要点：
+- 検索対象は記事ページだけ（`layouts/page.html` の `data-pagefind-body`）。絞り込みは `data-pagefind-filter` の「カテゴリ」「技術」「ソース」
+- UI は Component UI（`layouts/home.html`）。`type="module"` のスクリプトからは置き場所を自動検出できないので、`<pagefind-config>` の `bundle-path` と `base-url` をサブパス込みで渡している
 
 Hugo の要点：
 - テンプレートは新方式（`layouts/baseof.html`, `home.html`, `page.html`, `section.html`, `taxonomy.html`, `term.html`, 部品は `layouts/_partials/`）。索引は `layouts/sakuin/section.html`
