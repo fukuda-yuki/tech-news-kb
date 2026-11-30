@@ -14,3 +14,6 @@ __pycache__/
 
 # Claude Code (personal overrides)
 .claude/settings.local.json
+
+# collector --dry-run の出力
+build/

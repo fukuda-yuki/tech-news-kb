@@ -1,0 +1,86 @@
+"""記事 Markdown（Hugo の front matter つき）の生成と書き出し。"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+
+from . import JST
+
+
+@dataclass
+class Article:
+    id: str
+    title: str
+    original_title: str
+    source_url: str
+    feed_id: str
+    source_name: str
+    date: datetime  # 記事の公開日時（tz 付き）
+    collected_at: datetime  # tz 付き
+    categories: list[str]
+    technologies: list[str]
+    summary: str
+    key_points: list[str]
+    model: str
+
+
+def _q(value) -> str:
+    # JSON の文字列・配列は YAML としても正しく、エスケープの心配がない
+    return json.dumps(value, ensure_ascii=False)
+
+
+def _iso(dt: datetime) -> str:
+    return dt.astimezone(JST).isoformat(timespec="seconds")
+
+
+def _link_target(url: str) -> str:
+    return url.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+
+
+def render(article: Article) -> str:
+    # Hugo では front matter の url が予約語なので、元記事は source_url に入れる
+    lines = [
+        "---",
+        f"title: {_q(article.title)}",
+        f"original_title: {_q(article.original_title)}",
+        f"source_url: {_q(article.source_url)}",
+        f"feed_id: {_q(article.feed_id)}",
+        f"date: {_iso(article.date)}",
+        f"collected_at: {_iso(article.collected_at)}",
+        f"categories: {_q(article.categories)}",
+        f"technologies: {_q(article.technologies)}",
+        f"sources: {_q([article.source_name])}",
+        f"model: {_q(article.model)}",
+        "---",
+        "",
+        article.summary,
+        "",
+    ]
+    if article.key_points:
+        lines += ["## 要点", ""]
+        lines += [f"- {p}" for p in article.key_points]
+        lines.append("")
+    lines.append(f"[元記事を読む]({_link_target(article.source_url)})")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def article_path(out_dir: Path, article: Article) -> Path:
+    local = article.date.astimezone(JST)
+    return out_dir / f"{local:%Y}" / f"{local:%m}" / f"{article.id}.md"
+
+
+def write(out_dir: Path, article: Article) -> Path:
+    path = article_path(out_dir, article)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(render(article), encoding="utf-8", newline="\n")
+    return path
+
+
+def existing_ids(out_dir: Path) -> set[str]:
+    if not out_dir.exists():
+        return set()
+    return {p.stem for p in out_dir.rglob("*.md") if not p.name.startswith("_")}
