@@ -62,3 +62,26 @@ jobs:
 
       - name: Build search index
         run: npx pagefind --site public
+
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      discussions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          q() { gh api graphql "$@" 2>&1 | cut -c1-400; echo; }
+          cats=$(gh api graphql -f query='{repository(owner:"fukuda-yuki",name:"tech-news-kb"){id discussionCategories(first:20){nodes{id name isAnswerable}}}}')
+          echo "$cats"
+          repo=$(echo "$cats" | jq -r .data.repository.id)
+          for name in Announcements General; do
+            cid=$(echo "$cats" | jq -r --arg n "$name" '.data.repository.discussionCategories.nodes[]|select(.name==$n)|.id')
+            echo "== $name ($cid): create"
+            out=$(gh api graphql -f query='mutation($r:ID!,$c:ID!){createDiscussion(input:{repositoryId:$r,categoryId:$c,title:"probe (will be deleted)",body:"probe"}){discussion{id number viewerCanUpdate}}}' -f r="$repo" -f c="$cid" 2>&1); echo "$out" | cut -c1-300
+            id=$(echo "$out" | jq -r .data.createDiscussion.discussion.id 2>/dev/null)
+            echo "== $name: update body"; q -f query='mutation($i:ID!){updateDiscussion(input:{discussionId:$i,body:"probe 2"}){discussion{number}}}' -f i="$id"
+            echo "== $name: update title+body"; q -f query='mutation($i:ID!){updateDiscussion(input:{discussionId:$i,title:"probe (will be deleted) 2",body:"probe 3"}){discussion{number}}}' -f i="$id"
+            echo "== $name: delete"; q -f query='mutation($i:ID!){deleteDiscussion(input:{id:$i}){discussion{number}}}' -f i="$id"
+          done
