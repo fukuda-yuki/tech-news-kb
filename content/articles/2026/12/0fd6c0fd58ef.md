@@ -1,5 +1,5 @@
 ---
-title: "Software Factory のその先 - プロダクト開発を支える \"Open Kitchen\" へ"
+title: "Software Factory のその先 - プロダクト開発を支える「Open Kitchen」へ"
 original_title: "Software Factory のその先 - プロダクト開発を支える \"Open Kitchen\" へ"
 source_url: "https://speakerdeck.com/izumin5210/beyond-the-software-factory-toward-an-open-kitchen"
 feed_id: "hatena-speakerdeck"
@@ -10,22 +10,17 @@ technologies: []
 sources: ["Speaker Deck"]
 model: "claude-haiku-5-5"
 digest: "articles"
-topic: "その他"
+topic: "チーム・働き方・キャリア"
 level: "brief"
-about: "本文が読めず、Open Kitchen という開発の考え方を扱う発表らしいと分かるだけ"
+about: "Software Factory の次の姿として Open Kitchen を提案するスライド（本文は取得できず）"
 digest_summary: ""
-priority_reason: "本文が読めず内容を判断できないため"
+priority_reason: "本文が取得できず内容を判断できないため"
 site_name: "Speaker Deck"
 reactions: "ブックマーク 36"
 ---
 
-本文が取得できず、スライドの中身は確認できなかった。タイトルから、Software Factory の次の段階として Open Kitchen というプロダクト開発の姿を提案する発表だと推測される。ただし推測であり、具体的な手法や結論は判断できない。
+Speaker Deck 上のスライド資料だが、取得できたのはタイトル、投稿者、公開日、関連デックの一覧だけで、スライド本文は含まれていなかった。タイトルから、開発組織の仕組みとして Software Factory を超える考え方として Open Kitchen を提示する内容だと推測できる。ただし具体的な主張や事例は確認できない。
 
 <!--more-->
-
-## 要点
-
-- 本文が読めないため、要点は判断できない
-- タイトルから、Software Factory の先にある考え方を扱うと推測される
 
 [元記事を読む](https://speakerdeck.com/izumin5210/beyond-the-software-factory-toward-an-open-kitchen)

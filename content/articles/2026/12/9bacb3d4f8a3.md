@@ -13,21 +13,21 @@ digest: "releases"
 digest_title: "Package firewall が Python（PyPI）パッケージに対応"
 status: "プレビュー"
 priority: "mid"
-digest_summary: "package firewall が PyPI の Python パッケージも検査対象にした。マルウェアや脆弱性、公開から期間の浅いパッケージを条件に自動でブロックできる。"
+digest_summary: "package firewall で PyPI の Python パッケージもポリシー検査の対象になった。脆弱性やマルウェアのあるパッケージを取得時にブロックできる。"
 deadline: ""
 availability: "GitHub Enterprise Cloud。プレビュー期間中は無料"
-priority_reason: "プレビューで任意利用のため、今は操作不要"
+priority_reason: "新しく使えるようになったプレビュー機能のため"
 products: ["Supply Chain Security"]
 ---
 
-GitHub の package firewall が、PyPI から取得する Python パッケージも企業のポリシーで検査するようになった。これまで npm にしか使えなかった保護が Python にも広がる。Python のパッケージマネージャーを企業の firewall エンドポイントに向けると、インストール前に全パッケージが検査される。既知のマルウェア、指定した重大度以上の脆弱性、公開からの最低期間、attestation のダウングレードを条件にブロックできる。現在はパブリックプレビューで、GitHub Enterprise Cloud で利用でき、プレビュー期間中は無料。
+GitHub の package firewall が、PyPI から取得する Python パッケージも企業のポリシーで検査するようになった。これまで npm にしか適用できなかった保護を Python の依存関係にも広げられる。パッケージマネージャーの接続先を企業の firewall エンドポイントに向けると、取得時に自動で検査され、ポリシー違反のものはブロックされる。現在は GitHub Enterprise Cloud でパブリックプレビューとして提供され、プレビュー期間中は無料で使える。
 
 <!--more-->
 
 ## 要点
 
-- PyPI の Python パッケージも package firewall の検査対象になった
-- マルウェア、脆弱性の重大度、パッケージの公開からの期間などでブロックできる
-- 現在はパブリックプレビューで、GitHub Enterprise Cloud のみ対象
+- PyPI の Python パッケージを、npm と同じく企業の firewall ポリシーで検査できるようになった
+- マルウェアの報告があるもの、指定した深刻度以上の脆弱性があるもの、公開から一定期間内のものなどをブロックできる
+- 現在はパブリックプレビューで、GitHub Enterprise Cloud（データレジデンシーを含む）が対象
 
 [元記事を読む](https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/)

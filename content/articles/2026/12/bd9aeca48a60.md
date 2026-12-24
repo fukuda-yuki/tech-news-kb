@@ -1,5 +1,5 @@
 ---
-title: "VS Code Chat で、オンデマンドのシークレットスキャンに対応"
+title: "オンデマンド・シークレットスキャン、VS Code Chat に拡大"
 original_title: "On-demand secret scanning expands to VS Code Chat"
 source_url: "https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/"
 feed_id: "github-changelog"
@@ -10,24 +10,24 @@ technologies: ["GitHub Copilot", "VS Code", "セキュリティ全般"]
 sources: ["GitHub Changelog"]
 model: "claude-haiku-5-5"
 digest: "releases"
-digest_title: "2027/1/29 から security-review でシークレットスキャンが既定実行に"
+digest_title: "シークレットスキャン、2027/1/29から既定で実行・AIクレジット消費"
 status: "変更"
 priority: "high"
-digest_summary: "VS Code Chat の Copilot ハーネスセッションでも、オンデマンドのシークレットスキャンが使えるようになった。2027 年 1 月 29 日から既定で実行され、Secret Protection AI Credits を消費する。"
+digest_summary: "VS Code Chat の /security-review でもシークレットスキャンが使えるようになった（プレビュー）。2027 年 1 月 29 日からは既定で実行され、1 回あたり 2〜10 AI クレジットを消費する。"
 deadline: "2027-01-29"
-availability: "Secret Protection AI Credits を消費（1 回あたり目安 2〜10 クレジット、約 $0.02〜$0.10）。Lite レビューでは実行されない"
-priority_reason: "期日から既定実行され、操作なしで課金が発生"
+availability: "Secret Protection AI Credits を消費（1 回 2〜10 クレジット、約 $0.02〜$0.10）"
+priority_reason: "何もしなくても既定で動き、クレジット消費が増える"
 products: ["Copilot", "Application Security"]
 ---
 
-オンデマンドのシークレットスキャンが、Copilot CLI や Copilot app などに続いて VS Code Chat の Copilot ハーネスセッションでも使えるようになった。VS Code 1.149 のパブリックプレビューでは、/security-review コマンドが専用の検出モデルで、パスワードのような決まった形式を持たない認証情報を見つけられる。設定で有効にするとプレビューとして試せるが、組織でプレビュー機能の許可が必要になる。2027 年 1 月 29 日からは GA となり、security-review を依頼すると既定で実行される。
+オンデマンドのシークレットスキャンが、VS Code Chat の Copilot ハーネスセッションにも対応した。VS Code 1.149 のパブリックプレビューでは、/security-review がパスワードなど形式の決まっていない認証情報を検出できる。設定を有効にすると利用でき、組織側でプレビュー機能の許可が必要になる。2027 年 1 月 29 日からは GA となり、security-review の実行時に既定で動くようになる。スキャン対象は履歴ではなく変更部分で、その消費は Secret Protection AI Credits で計算される。
 
 <!--more-->
 
 ## 要点
 
-- 2027 年 1 月 29 日から、security-review の依頼時にシークレットスキャンが既定で実行される
-- スキャンは変更箇所だけが対象で、リポジトリの履歴は対象にならない
-- スキャンには Secret Protection AI Credits が消費され、1 回あたりの目安は 2〜10 クレジット（約 $0.02〜$0.10）
+- VS Code Chat の /security-review で、形式のない認証情報（パスワードなど）も検出できるようになった（プレビュー）
+- 2027 年 1 月 29 日からは既定で実行され、オプトインが不要になる
+- 1 回のスキャンは概ね 2〜10 AI クレジット（約 $0.02〜$0.10）を消費する
 
 [元記事を読む](https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat/)

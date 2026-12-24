@@ -1,33 +1,33 @@
 ---
-title: "リポジトリの AI Scan を週次で自動実行できる機能（パブリックプレビュー）"
+title: "リポジトリの週次スケジュール AI スキャン"
 original_title: "Weekly scheduled AI scans for repositories"
 source_url: "https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/"
 feed_id: "github-changelog"
 date: 2026-12-16T20:50:25+09:00
 collected_at: 2026-12-25T00:26:48+09:00
 categories: ["プレビュー・実験的機能"]
-technologies: ["GitHub Advanced Security", "GitHub Actions"]
+technologies: ["GitHub（全般）", "セキュリティ全般", "GitHub Actions"]
 sources: ["GitHub Changelog"]
 model: "claude-haiku-5-5"
 digest: "releases"
-digest_title: "リポジトリの AI Scan を週次で自動実行できる機能（プレビュー）"
+digest_title: "リポジトリの AI スキャンを週次で自動実行できるように（プレビュー）"
 status: "プレビュー"
 priority: "mid"
-digest_summary: "リポジトリのデフォルトブランチに対する AI Scan を、週次スケジュールで自動実行できるようになった。設定画面か REST API で有効にでき、各スキャンは Code Security AI クレジットと Actions の分を消費する。"
+digest_summary: "リポジトリの AI スキャンを毎週自動で実行するスケジュールを設定できるようになった。パブリックプレビューとして提供され、スキャンごとに Code Security AI クレジットと Actions 分を消費する。"
 deadline: ""
-availability: "GitHub Team と GitHub Enterprise Cloud で利用可能。各スキャンで Code Security AI クレジットと GitHub-hosted runner の Actions 分を消費する"
-priority_reason: "プレビュー機能で、使うかはこちらが選べるため"
+availability: "GitHub Team および GitHub Enterprise Cloud で利用可能。スキャンごとに Code Security AI クレジットと GitHub-hosted runner の Actions 分を消費する"
+priority_reason: "セキュリティのプレビューで、設定すれば済む機能"
 products: ["Application Security"]
 ---
 
-リポジトリのデフォルトブランチに対する AI Scan を、週次のスケジュールで自動実行できるようになった。リポジトリ設定または REST API から有効にでき、初回の実行時刻は週内に分散される。2 回目以降は同じ曜日・時刻に実行される。手動で開始したスキャンはスケジュールを変えないが、手動スキャンが実行中のときは予定の週次スキャンがスキップされる。現在はパブリックプレビューで、GitHub Team と GitHub Enterprise Cloud が対象。
+リポジトリの AI スキャンを毎週デフォルトブランチに対して自動実行できるようになった。リポジトリ設定または REST API で有効にでき、手動で開始する手間が省ける。初回のスキャンは週内に分散して実行されるため、すぐには走らないことがある。オンデマンドのスキャンを開始しても週次の予定は変わらず、重なった場合は週次側がスキップされる。現在はパブリックプレビューで、GitHub Team と GitHub Enterprise Cloud で利用できる。
 
 <!--more-->
 
 ## 要点
 
-- リポジトリ設定または REST API の scheduled_repository_scan で週次スケジュールを有効・無効にできる
-- 手動スキャンはスケジュールを変えないが、実行中だと予定の週次スキャンはスキップされる
-- 各スキャンは Code Security AI クレジットと GitHub-hosted runner の Actions 分を消費する
+- リポジトリ設定または REST API で週次の AI スキャンを有効にできる
+- オンデマンドのスキャンを実行しても週次の予定は変わらない
+- パブリックプレビュー中で、GitHub Enterprise Server では利用できない
 
 [元記事を読む](https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/)
