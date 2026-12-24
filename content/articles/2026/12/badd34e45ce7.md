@@ -6,27 +6,27 @@ feed_id: "zenn-trend"
 date: 2026-12-22T07:56:18+09:00
 collected_at: 2026-12-25T00:26:48+09:00
 categories: ["解説・考察"]
-technologies: ["セキュリティ全般"]
+technologies: ["OpenAI"]
 sources: ["Zenn"]
 model: "claude-haiku-5-5"
 digest: "articles"
 topic: "セキュリティ"
-level: "normal"
-about: "SPA で IdP のトークンを守る DPoP を入れる価値と手間を比較する記事"
-digest_summary: "DPoP はアクセストークンとリフレッシュトークンを鍵に紐付け、トークンだけ盗まれても使えないようにする。ただし XSS があれば、ページ内で鍵を使って署名を作られるため防げない。ローテーションだけの Bearer 構成と比べると盗難対策は強まるが、API 側の検証実装が必要になる。BFF を置けるならトークンをブラウザに置かない構成が最も強く、DPoP はそれができない場合の選択肢だと結論づけている。"
-priority_reason: "具体的だが関心の高い話題の外"
+level: "pick"
+about: "IdP を使う SPA で DPoP を導入する価値を、3 つの認証構成で比べた考察"
+digest_summary: "DPoP はクライアントが鍵ペアで Proof に署名し、アクセストークンを鍵に紐付けて持ち出しを無効化する仕組みである。WebCrypto の extractable false の鍵でも、XSS があれば同一ページで署名は呼び出せるため、この攻撃は防げない。Bearer 型、DPoP、BFF を比べると、BFF がトークンをブラウザに置かない点で最も強い。DPoP を選ぶなら API 側の検証と nonce の運用まで含めて判断する必要がある。"
+priority_reason: "focus 外だが、セキュリティ設計の判断材料として具体的"
 site_name: "Zenn"
-reactions: "いいね 85"
+reactions: "いいね 87"
 ---
 
-DPoP は、OAuth のトークンを鍵に紐付け、トークンだけが盗まれても使えないようにする仕組みである。記事は、IdP を使う SPA を Bearer 方式、DPoP 方式、BFF 方式の 3 つに分けて比べている。XSS があればページ内で鍵を使って署名を作られるため、DPoP でも防げないことを示している。DPoP は API 側の検証実装も必要になるため、導入の手間と防げる攻撃を見比べて判断すべきだと論じている。
+IdP を使う SPA で DPoP を有効にすると何がどれだけ良くなるかを、Bearer 型、DPoP、BFF の 3 構成で比較している。DPoP は持ち出されたトークン単体の悪用を防ぐが、XSS による同一ページ内の署名操作は防げない。そのため、API 側の Proof 検証と nonce 追従の手間が本当に見合うかを、攻撃シナリオごとに判断する材料を示している。BFF を置けるならトークンをブラウザに置かない構成が強いという結論に近い。
 
 <!--more-->
 
 ## 要点
 
-- DPoP はトークンを鍵に紐付けるため、トークンだけ盗まれても使えない
-- XSS があれば同じページ内で署名を作られるので、DPoP でも防げない
-- DPoP を効かせるには、自分たちの API 側で Proof の検証を実装する必要がある
+- DPoP は持ち出されたアクセストークンを鍵なしでは使えなくするが、XSS で注入されたスクリプトによる署名操作は防げない
+- DPoP を有効にしても API 側で Proof を検証しなければ Bearer と同じように通ってしまう
+- ブラウザでトークンを扱うなら BFF を置いてトークンをサーバー側に閉じるのが最も強い選択肢になる
 
 [元記事を読む](https://zenn.dev/yumemi_inc/articles/do-you-really-need-dpop)

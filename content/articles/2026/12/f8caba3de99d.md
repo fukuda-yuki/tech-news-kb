@@ -1,32 +1,32 @@
 ---
-title: "NET 11 における AI の新機能"
+title: ".NET 11 における AI の新機能"
 original_title: "What’s new for AI in .NET 11"
 source_url: "https://devblogs.microsoft.com/dotnet/whats-new-for-ai-dotnet-11/"
 feed_id: "dotnet-blog"
 date: 2026-12-18T03:05:00+09:00
 collected_at: 2026-12-25T07:55:33+09:00
 categories: ["新機能・アップデート"]
-technologies: [".NET", "C#", "OpenAI", "Claude", "GitHub（全般）"]
+technologies: [".NET", "C#", "OpenAI", "Claude", "LLM・生成 AI"]
 sources: [".NET Blog"]
 model: "claude-haiku-5-5"
 digest: "articles"
-topic: "AI を使った開発"
+topic: "言語・フレームワーク・DB"
 level: "normal"
-about: ".NET 11 で広がった AI スタックの新機能と安定度の概要"
-digest_summary: "Microsoft.Extensions.AI を土台に、モデル接続、データ取り込み、ツール、評価を抽象化したライブラリ群が .NET 11 で拡充された。IChatClient は OpenAI と Anthropic の SDK からそのまま得られ、アプリは抽象化に対してコードを書き、差し替えはプロバイダー側で行える。ルーティングや文書抽出などは実験的で、設計は固まりつつあるが変更の可能性がある。利用者は必要な部品だけを選び、実験的 API は該当箇所だけ診断を抑制して試せる。"
-priority_reason: "AI 開発の基盤動向をまとめた概要記事のため"
+about: ".NET 11 で広がった AI スタックの全体像と各機能の状態"
+digest_summary: "MEAI を中心とした .NET の AI 関連ライブラリが、モデル利用からデータ取り込み、文書抽出、評価まで幅広い処理をカバーするようになったと説明している。アプリはアブストラクションに対してコードを書き、接続するプロバイダーを変えるだけでモデルやサービスを入れ替えられる。実験的な API は設計が固まっていても詳細が変わる可能性がある一方、IChatClient やツール、テレメトリーなどは安定版として利用できる。"
+priority_reason: "技術の全体像を示す発表で、具体的な変更点も多い"
 site_name: ".NET Blog"
 reactions: ""
 ---
 
-Microsoft.Extensions.AI を中心とした .NET の AI スタックが、.NET 11 の開発サイクルでモデル利用、データ取り込み、ツール呼び出し、評価などの領域に広がったことを紹介する記事。各機能はプロバイダーを差し替えてもアプリ側のコードを変えずに済む抽象化として設計されている。IChatClient は OpenAI と Anthropic の公式 SDK から取得でき、同じコードで複数モデルを呼び分けられる例が示されている。ルーティング、決定、文書抽出、データ取り込みなどは実験的 API として扱われ、診断コードを抑制して個別に使う形になる。
+Microsoft.Extensions.AI を中心とした .NET の AI スタックが、.NET 11 のリリースサイクルでモデル利用、ルーティング、文書抽出、データ取り込み、音声、ツール、評価などの領域に広がったことを紹介している。アプリは処理内容をアブストラクションで記述し、接続先のプロバイダーを差し替えるだけでモデルの変更に対応できる設計になっている。OpenAI と Anthropic の公式 SDK が IChatClient を提供するため、ベンダーごとの SDK を使いながら同じコードでモデルを呼び出せる例も示されている。ルーティングや決定、文書抽出などは実験的機能で、安定版になるまで仕様が変わる可能性があると明記されている。
 
 <!--more-->
 
 ## 要点
 
-- IChatClient は OpenAI と Anthropic の公式 SDK から取得でき、アプリのコードを一度書けば複数のモデルを切り替えて使える
-- ChatOptions.Reasoning で推論の強さと返却される思考内容を指定できる
-- ルーティング・決定・文書抽出・データ取り込みなどは実験的で、MEAI001 などの診断を抑制して部分的に使う
+- IChatClient は OpenAI と Anthropic の公式 SDK から取得でき、ベンダーごとの SDK を残したまま同じアプリコードで複数モデルを呼べる
+- ルーティング、決定、文書抽出、音声などは実験的で、診断 ID MEAI001 を抑制して該当コードでのみ使う必要がある
+- 各機能はアブストラクションとプロバイダーに分かれており、必要なものだけを個別に導入できる
 
 [元記事を読む](https://devblogs.microsoft.com/dotnet/whats-new-for-ai-dotnet-11/)
