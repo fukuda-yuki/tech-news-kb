@@ -359,6 +359,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Cloudflare Tunnel": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "CodeQL": {
     "count": 2,
     "first_seen": "2026-12-25",
@@ -580,6 +585,11 @@
     "last_seen": "2026-12-25"
   },
   "GKE Pod Snapshots": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GMKtec EVO-X2": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -974,7 +984,17 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Ollama": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "OneDrive": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Open WebUI": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1040,6 +1060,11 @@
     "last_seen": "2026-12-25"
   },
   "Qubot": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Qwen": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
