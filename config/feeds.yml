@@ -1,10 +1,16 @@
 # 収集対象のフィード
 # - id: 記事の feed_id に入る。英小文字とハイフンのみ
 # - enabled: false にすると一時停止
-# URL は初期値。実装時に取得できるか確認すること。
+# - digest: どの Discussion に載せるか。releases（リリースノート）/ articles（技術記事）。書かなければ載せない
+# - trending: true なら公開日で足切りしない（トレンドやブックマーク数で選ばれたフィード用）
+# - lookback_days: このフィードだけ、初回に取り込む日数を変える
+# - max_pages: ?paged=N で古いページもたどる（初回にさかのぼるため）
+# - max_age_days: 公開日がこの日数より古い記事は取り込まない
+# - min_bookmarks / keywords: はてなブックマークの数がこの数以上か、タイトルに keywords を含むものだけ取り込む
+# - exclude_hosts / exclude_urls: 取り込まないサイト（ホスト名の末尾で一致）と URL の一部
 
 settings:
-  max_items_per_run: 50   # 1 回の実行で要約する記事数の上限
+  max_items_per_run: 300  # 1 回の実行で要約する記事数の上限
   lookback_days: 7        # 初回・フィード追加時に取り込む日数
 
 feeds:
@@ -17,6 +23,9 @@ feeds:
     name: GitHub Changelog
     url: https://github.blog/changelog/feed/
     enabled: true
+    digest: releases
+    lookback_days: 25   # 初回に当月ぶんをそろえるため
+    max_pages: 12
 
   - id: vscode-blog
     name: VS Code Blog
@@ -32,3 +41,95 @@ feeds:
     name: Visual Studio Blog
     url: https://devblogs.microsoft.com/visualstudio/feed/
     enabled: true
+
+  # ---- 技術記事（話題になっているものだけを集める） ----
+
+  - id: qiita-trend
+    name: Qiita
+    url: https://qiita.com/popular-items/feed
+    enabled: true
+    digest: articles
+    trending: true
+
+  - id: zenn-trend
+    name: Zenn
+    url: https://zenn.dev/feed
+    enabled: true
+    digest: articles
+    trending: true
+    exclude_urls: ["/books/"]   # 本は目次しか読めない
+
+  # はてなブックマークの IT 分野の人気記事。報道やまとめサイトは除く。
+  # 残った企業のお知らせなどは、要約のときに「技術記事ではない」と判定して保存しない
+  - id: hatena-it
+    name: はてなブックマーク IT
+    url: https://b.hatena.ne.jp/hotentry/it.rss
+    enabled: true
+    digest: articles
+    trending: true
+    max_age_days: 60
+    exclude_hosts:
+      - impress.co.jp
+      - itmedia.co.jp
+      - gigazine.net
+      - cnet.com
+      - zdnet.com
+      - publickey1.jp
+      - ascii.jp
+      - mynavi.jp
+      - gizmodo.jp
+      - techcrunch.com
+      - techno-edge.net
+      - wired.jp
+      - engadget.com
+      - 4gamer.net
+      - automaton-media.com
+      - nikkei.com
+      - asahi.com
+      - yomiuri.co.jp
+      - mainichi.jp
+      - sankei.com
+      - nhk.or.jp
+      - jiji.com
+      - 47news.jp
+      - yahoo.co.jp
+      - bloomberg.co.jp
+      - bloomberg.com
+      - reuters.com
+      - bbc.com
+      - cnn.co.jp
+      - forbesjapan.com
+      - businessinsider.jp
+      - toyokeizai.net
+      - diamond.jp
+      - president.jp
+      - bunshun.jp
+      - togetter.com
+      - posfie.com
+      - anond.hatelabo.jp
+      - b.hatena.ne.jp
+      - x.com
+      - twitter.com
+      - youtube.com
+      - prtimes.jp
+
+  # スライド。はてなブックマークが付いたものの一覧から、数の多いものと関心の高い話題のものを取る
+  - id: hatena-docswell
+    name: Docswell
+    url: https://b.hatena.ne.jp/site/www.docswell.com/?mode=rss
+    enabled: true
+    digest: articles
+    trending: true
+    max_age_days: 45
+    min_bookmarks: 10
+    keywords: &slide_keywords [Copilot, Claude, Codex, MCP, エージェント, Agent, LLM, テスト, GitHub, アーキテクチャ, 設計]
+
+  - id: hatena-speakerdeck
+    name: Speaker Deck
+    url: https://b.hatena.ne.jp/site/speakerdeck.com/?mode=rss
+    enabled: true
+    digest: articles
+    trending: true
+    max_age_days: 45
+    min_bookmarks: 10
+    keywords: *slide_keywords

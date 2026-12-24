@@ -3,6 +3,8 @@
 状態: **案**（オーナーと相談中。合意したら `docs/requirements.md` に取り込む）
 作成: 2026-12-24 ／ 改訂: 2026-12-25（5 回目の相談を反映）
 
+> **2026-12-25 に実装した。** 決まった内容は [`docs/requirements.md`](requirements.md) の §4・§5・§6・§13 が正。この文書は検討の経緯として残す。実装時に変えた点：技術記事は話題ごとの区切りに戻し、日付を行の先頭に出して話題の中を新しい順にした（見本 2 版目の「日ごとの区切り」は不採用）／技術記事は週ごとに 1 つ／反応の数は取り込んだ時点のまま更新しない／本文の上限は 65,536 文字と実測した。
+
 - 優先度の基準: [`config/priority.yml`](../config/priority.yml)
 - 優先度の基準（技術記事）: [`config/priority-articles.yml`](../config/priority-articles.yml)
 - 見本（リリースノート）: [`docs/samples/discussion-2026-12-v2.md`](samples/discussion-2026-12-v2.md)（1 版目は [`discussion-2026-12.md`](samples/discussion-2026-12.md)）

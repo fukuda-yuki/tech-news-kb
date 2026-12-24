@@ -1,6 +1,6 @@
 # 要件定義: tech-news-kb
 
-最終更新: 2026-12-01
+最終更新: 2026-12-25
 
 ## 1. 目的
 
@@ -17,6 +17,8 @@
 - 記事ごとに Markdown として保存する（このリポジトリが正本）
 - 静的サイトを作る：新着一覧、カテゴリ別・技術別・ソース別・月別の一覧、索引（Index）、全文検索、記事ページ
 - GitHub Actions で自動更新し、GitHub Pages で公開する
+- 話題になっている技術記事（Qiita、Zenn、スライド、技術ブログ）も集める（§4）
+- GitHub Discussions に一覧を作る：リリースノートは月ごと、技術記事は週ごと（§13）
 
 ### やらないこと
 
@@ -30,8 +32,9 @@
 
 ```text
 GitHub Actions（毎日 06:00 JST）
-  collect : config/feeds.yml → フィード取得 → 重複除外 → Claude API（要約・分類）
+  collect : config/feeds.yml → フィード取得 → 重複除外 → Claude API（要約・分類・優先度）
             → content/articles/**/*.md を commit
+  digest  : 記事の Markdown → GitHub Discussions の一覧を作り直す
   build   : Hugo でサイト生成 → Pagefind で検索インデックス生成
   deploy  : GitHub Pages
 ```
@@ -47,8 +50,17 @@ GitHub Actions（毎日 06:00 JST）
 ## 4. 収集
 
 - 対象フィードは `config/feeds.yml` で管理する。項目は `id` / `name` / `url` / `enabled`
-- 1 回の実行で要約する記事数に上限を設ける（既定 50 件、設定で変更可）。超えた分は次回に回す
-- 初回やフィード追加時は、直近 7 日分だけ取り込む（設定で変更可）
+  - `digest`：どの Discussion に載せるか。`releases`（リリースノート）/ `articles`（技術記事）。書かなければサイトだけに載る
+  - 仮決め：`releases` は GitHub Changelog だけ。公式ブログ 4 つ（GitHub Blog、VS Code、.NET、Visual Studio）はこれまでどおりサイトだけ
+- 技術記事は「話題になっているもの」だけを集める。話題かどうかは AI に判定させず、各サイトの数字で決める
+  - Qiita と Zenn はトレンドのフィード。はてなブックマークの IT 分野の人気記事は、報道やまとめサイトを `exclude_hosts` で除く
+  - スライド（Docswell、Speaker Deck）は、はてなブックマークが 10 以上か、タイトルに関心の高い言葉（`keywords`）を含むもの
+  - これらのフィードは `trending: true` とし、公開日での足切りをしない（古い記事があとから話題になることがある）
+  - はてなブックマークは RSS を 1 日 1 回だけ取得する（公式ヘルプは、ページの自動巡回を避けて RSS を使い、同じフィードは多くても 30 分おきにするよう求めている）
+- 技術記事の本文と反応の数：Qiita と Zenn は API から取る。取れなければ記事ページから本文だけ取る。反応の数（いいね、ブックマーク）は取り込んだ時点のものを保存し、あとから更新しない（仮決め）
+- 要約のときに「技術記事ではない」（報道、企業のお知らせ）と判定されたものは保存しない。毎日判定し直さないよう、ID を `state/skipped.json` に 60 日覚えておく
+- 1 回の実行で要約する記事数に上限を設ける（300 件、設定で変更可）。超えた分は次回に回す
+- 初回やフィード追加時は、直近 7 日分だけ取り込む（設定で変更可。フィードごとに `lookback_days` と `max_pages` で変えられる。GitHub Changelog は当月ぶんをそろえるため 25 日）
   - 実装（仮決め）：フィードを初めて処理したときに「その時点 − 7 日」を `state/feeds.json` に記録し、それより古い記事は以後も取り込まない
 - 重複判定
   - URL を正規化（`utm_*` などの追跡用クエリ、末尾スラッシュ、フラグメントを除去）
@@ -74,7 +86,23 @@ GitHub Actions（毎日 06:00 JST）
 | `technologies` | `config/taxonomy.yml` の `technologies` から最大 5 つ |
 | `new_technology_candidates` | リストにないが重要そうな技術名（任意） |
 
-- ソース（どのブログか）はフィード定義から決め、LLM には判定させない
+- Discussion に載せるフィード（`digest` があるもの）は、同じ 1 回の呼び出しで次の項目も返させる。基準は平易な日本語で `config/priority.yml`（リリースノート）と `config/priority-articles.yml`（技術記事）に書き、本文をそのまま LLM に渡す
+
+| フィード | 項目 | 内容 |
+| --- | --- | --- |
+| リリースノート | `digest_title` | 一覧に出す短い日本語タイトル。いちばん影響の大きい点を出す |
+| | `status` | GA / プレビュー / 改善 / 廃止 / 変更 / モデル / その他 |
+| | `priority` | high / mid / low。軸は「読んだあとに、こちらが手を動かすことになるか」 |
+| | `digest_summary` | 2 文まで、120 字以内。AI モデルの追加・廃止は空 |
+| | `deadline` / `availability` | 期日（YYYY-MM-DD）と利用条件。記事に書いてあるときだけ |
+| 技術記事 | `topic` | 話題を 1 つ（`config/priority-articles.yml` の `topics`） |
+| | `level` | pick（おすすめ）/ normal（要約つき）/ brief（一行だけ）/ skip（技術記事ではない。保存しない） |
+| | `about` / `digest_summary` | 何の話か 1 文（50 字以内）と、筆者の結論 3〜4 文（250 字以内） |
+| 両方 | `priority_reason` | そう判定した理由（30 字以内）。Discussion には出さない |
+
+- 候補にない値が返ってきたら無難な値（mid、その他、normal）に置き換える
+- 基準を直しても、保存済みの記事は判定し直さない（仮決め）
+- ソース（どのブログか）はフィード定義から決め、LLM には判定させない。技術記事は記事の URL のホスト名から決める（Qiita、Zenn など。知らないサイトはフィード名）
 - リストにない値が返ってきたら除外してログに残す。別名（`aliases`）は正式名に置き換える
 - `new_technology_candidates` は `state/tag-candidates.json` に件数つきで記録するだけにして、自動では追加しない（タグの乱立を防ぐため。追加は人が `taxonomy.yml` を編集して行う）
 - エラー時
@@ -114,6 +142,10 @@ model: "claude-haiku-5-5"
 - Hugo では front matter の `url` が予約語なので、元記事の URL は `source_url` に入れる
 - `date` は記事の公開日時。フィードに日時がなければ収集日時を使う
 - `categories` / `technologies` / `sources` は Hugo のタクソノミーとして設定する
+- Discussion に載せる記事は、`model` のあとに次の項目が続く
+  - 共通：`digest`（`releases` / `articles`）、`digest_summary`、`priority_reason`
+  - リリースノート：`digest_title`、`status`、`priority`、`deadline`、`availability`、`products`（フィードに付いている製品名）
+  - 技術記事：`topic`、`level`、`about`、`site_name`（表示用のサイト名）、`reactions`（例：`いいね 42・ストック 1`）
 
 ## 7. サイト
 
@@ -136,9 +168,10 @@ model: "claude-haiku-5-5"
 
 - ワークフローは `.github/workflows/update.yml` の 1 本にまとめる
   - トリガー：`schedule`（`0 21 * * *` = 毎日 06:00 JST）、`workflow_dispatch`、`main` への push
-  - ジョブ：`collect`（schedule と dispatch のときだけ）→ `build`（hugo → pagefind）→ `deploy`（actions/deploy-pages）
+  - ジョブ：`collect`（schedule と dispatch のときだけ）→ `digest`（Discussions の更新）と `build`（hugo → pagefind）→ `deploy`（actions/deploy-pages）
   - 1 本にまとめる理由：`GITHUB_TOKEN` で行った push は別のワークフローを起動しないため
-  - permissions：`contents: write`（collect の commit）、`pages: write` と `id-token: write`（deploy）
+  - permissions：`contents: write`（collect の commit）、`discussions: write`（digest）、`pages: write` と `id-token: write`（deploy）
+  - `collect` が失敗した回は `digest` も動かさない。`digest` が失敗しても `build` / `deploy` は続ける
   - `concurrency` で同時実行を防ぐ
   - 仮決め：`collect` が失敗した回（API キー未登録など）は `build` / `deploy` もしない。記事が 0 件でも `state/` が変われば commit する
   - 仮決め：モデルを変えたいときは Actions の Variables に `CLAUDE_MODEL` を置く（なければ既定のモデル）
@@ -154,7 +187,8 @@ model: "claude-haiku-5-5"
 
 ## 10. 運用とコスト
 
-- Max プランの月額 API クレジットの範囲で回す想定。1 回の上限 50 件で歯止めをかける
+- Max プランの月額 API クレジットの範囲で回す想定。1 回の上限 300 件で歯止めをかける
+- 見積もり（Haiku 5.5、2026-12 の料金）：リリースノートは月 0.1 ドル未満、技術記事は月 900 件として 1 ドル前後。技術記事は要約に渡す本文を先頭 5,000 字と末尾 1,500 字に絞る
 - 消費は Claude Console の Cost ページで確認する
 - クレジットを使い切った月は要約が止まる。止まっていた間の記事は、次回以降フィードに残っていれば再試行される（取り込み期間を過ぎた記事は取りこぼすことがある）
 
@@ -176,3 +210,30 @@ model: "claude-haiku-5-5"
 - カテゴリと技術タグの初期リスト（`config/taxonomy.yml`）
 - 検索エンジンから除外するかどうか
 - 旧システムの Issue を取り込むかどうか
+- 公式ブログ 4 つを Discussion に載せるか（いまはサイトだけ）
+- 技術記事のモデル（いまは他と同じ `CLAUDE_MODEL`）、反応の数をあとから更新するか
+- サイト側に優先度・話題・期間の絞り込みを入れるか
+
+## 13. Discussions の一覧
+
+経緯と見本は `docs/discussions-digest.md` と `docs/samples/` にある。
+
+- 正本は記事の Markdown。Discussion は毎回 Markdown から作り直す表示で、人が本文に付けた印は引き継がない
+- 配信元ごとには分けず、記事の性質で 2 種類に分ける
+
+| | リリースノート | 技術記事 |
+| --- | --- | --- |
+| 単位 | 公開月ごとに 1 つ（`リリースノート 2026.12`） | 入った週（月〜日）ごとに 1 つ（`技術記事 2026.12.21 〜 12.27`） |
+| 区切り | 週ごと、新しい週が上 | 話題ごと（`topics` の順） |
+| 並び | 週の中は 高 → 中 → 低、それぞれ新しい順 | 話題の中は新しい順。同じ日の中は ⭐ が先 |
+| 行の先頭 | 公開日 | この一覧に入った日 |
+| 添えるもの | 種別と製品のタグ、期日、要約、利用条件 | ⭐（おすすめ）、サイト名、反応の数、「何の話」と要約。公開が 1 週間以上前なら公開日も |
+| 最後 | — | 「一行だけ」の記事をまとめて並べる |
+
+- 技術記事を週ごとにするのは、本文の上限（65,536 文字。2026-12-25 に実測）に 1 か月ぶんが収まらないため
+- 本文は 60,000 文字までとする。超えるときは、古い記事から順に要約を省く（技術記事は一行だけにする）。記事そのものは消さない
+- 毎回作り直すのは、今月（月初 3 日までは先月も）のリリースノートと、今週・先週の技術記事。内容が変わらなければ更新しない
+- 既存の Discussion は、タイトルと本文に埋めた目印（`<!-- tech-news-kb:... -->`）で探す。目印のないものには触らない
+- カテゴリは「Announcements」（Variables の `DISCUSSION_CATEGORY` で変えられる）
+- 通知のためのコメントは付けない
+- `python -m collector.digest --dry-run` で、GitHub に送らず本文を `build/digest/` に書き出せる

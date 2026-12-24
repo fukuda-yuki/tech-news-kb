@@ -3,6 +3,7 @@
 - feeds.json: フィードごとの取り込み開始日時。初回だけ「今 - lookback_days」を記録し、
   それより古い記事は以後も取り込まない
 - tag-candidates.json: taxonomy にない技術名の候補と件数。自動では taxonomy に追加しない
+- skipped.json: 技術記事ではないと判定して保存しなかった記事の ID。毎日判定し直さないために覚えておく
 """
 
 from __future__ import annotations
@@ -66,3 +67,31 @@ class TagCandidates:
 
     def as_dict(self) -> dict:
         return dict(self._data)
+
+
+class SkipList:
+    """保存しないと決めた記事 ID。KEEP_DAYS を過ぎたものは忘れる（フィードからも消えているため）。"""
+
+    KEEP_DAYS = 60
+
+    def __init__(self, path: Path):
+        self.path = path
+        self._data = _load(path)
+        self.changed = False
+
+    def ids(self) -> set[str]:
+        return set(self._data)
+
+    def add(self, article_id: str, seen_at: datetime) -> None:
+        self._data[article_id] = seen_at.astimezone(JST).date().isoformat()
+        self.changed = True
+
+    def save(self, now: datetime | None = None) -> None:
+        if now is not None:
+            limit = (now.astimezone(JST) - timedelta(days=self.KEEP_DAYS)).date().isoformat()
+            old = [k for k, day in self._data.items() if day < limit]
+            for k in old:
+                del self._data[k]
+            self.changed = self.changed or bool(old)
+        if self.changed:
+            _save(self.path, self._data)

@@ -5,8 +5,10 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 
-from .config import Taxonomy
-from .summarize import RawSummary
+import re
+
+from .config import FALLBACK_TOPIC, Taxonomy
+from .summarize import LEVELS, PRIORITIES, STATUSES, RawSummary
 
 log = logging.getLogger(__name__)
 
@@ -59,3 +61,28 @@ def classify(raw: RawSummary, taxonomy: Taxonomy, *, context: str = "") -> Class
         key_points=raw.key_points[:MAX_KEY_POINTS],
         candidates=cleaned,
     )
+
+
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def clean_digest(kind: str, digest: dict[str, str], topics: tuple[str, ...] = ()) -> dict[str, str]:
+    """Discussion 用の項目を検証する。候補にない値は無難な値に置き換える。"""
+    d = {k: str(v or "").strip() for k, v in digest.items()}
+    if kind == "releases":
+        if d.get("priority") not in PRIORITIES:
+            d["priority"] = "mid"
+        if d.get("status") not in STATUSES:
+            d["status"] = "その他"
+        if not _DATE_RE.match(d.get("deadline", "")):
+            d["deadline"] = ""
+        if d["status"] == "モデル":
+            d["digest_summary"] = ""
+    elif kind == "articles":
+        if d.get("topic") not in topics:
+            d["topic"] = FALLBACK_TOPIC
+        if d.get("level") not in LEVELS:
+            d["level"] = "normal"
+        if d["level"] in ("brief", "skip"):
+            d["digest_summary"] = ""
+    return d

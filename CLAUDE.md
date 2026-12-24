@@ -17,14 +17,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 config/feeds.yml ─┐
                   ├─ collector (Python) ─ Claude API ─→ content/articles/YYYY/MM/<id>.md
 config/taxonomy.yml┘        │                              │
-                            └→ state/tag-candidates.json   └→ Hugo → public/ → Pagefind → GitHub Pages
+                            └→ state/tag-candidates.json   ├→ Hugo → public/ → Pagefind → GitHub Pages
+config/priority*.yml ─（優先度・話題の基準を AI に渡す）    └→ collector.digest → GitHub Discussions
 ```
 
 - collector がこのリポジトリの Markdown を作り、それが正本。サイトは Markdown から毎回まるごと生成する
 - 重複判定はファイルの有無だけで行う：正規化 URL の SHA-256 先頭 12 桁が記事 ID。LLM が失敗した記事はファイルを作らないので、次回自動で再試行される
 - `categories` / `technologies` / `sources` は Hugo のタクソノミー。一覧ページと索引はここから生成される。`sources` はフィード定義から決め、LLM には判定させない
 - `aliases` は collector 側で正式名に置き換えてから front matter に書く
-- ワークフローは `.github/workflows/update.yml` の 1 本（collect → build → deploy）。`GITHUB_TOKEN` の push は別ワークフローを起動しないため分けない。PR の確認だけは `check.yml`（pytest とサイトのビルド）で別に回す。2 つの `HUGO_VERSION` は揃える
+- Discussions の一覧（リリースノートは月ごと、技術記事は週ごと）も Markdown の front matter から毎回作り直す。形は `docs/requirements.md` §13。優先度や話題の基準は `config/priority.yml` と `config/priority-articles.yml` に日本語で書いてあり、オーナーの感想を受けて直すのはここ（個別の記事ごとの決まりは足さず、判断の軸の言葉を直す）
+- ワークフローは `.github/workflows/update.yml` の 1 本（collect → digest / build → deploy）。`GITHUB_TOKEN` の push は別ワークフローを起動しないため分けない。PR の確認だけは `check.yml`（pytest とサイトのビルド）で別に回す。2 つの `HUGO_VERSION` は揃える
 
 ## 実装の進め方
 
@@ -54,6 +56,7 @@ Windows では `python` / `pytest` を `.venv/Scripts/python` / `.venv/Scripts/p
 - `pip install -r requirements.txt`
 - `python -m collector --dry-run`：LLM を呼ばずダミー要約で `build/dry-run/articles/` に出力（`state/` は更新しない）。`--feed <id>` で 1 フィードだけ、`--limit N` で件数上限
 - `python -m collector`：本番。`ANTHROPIC_API_KEY` が必要。`content/articles/` と `state/` を更新する
+- `python -m collector.digest --dry-run --articles build/dry-run/articles`：Discussion の本文を `build/digest/` に書き出す（GitHub には送らない）。`--dry-run` なしは `GITHUB_TOKEN` と `GITHUB_REPOSITORY` が必要
 - `pytest`（1 件だけ：`pytest tests/test_pipeline.py::test_second_run_creates_no_duplicates`）
 - `hugo server --config hugo.toml,hugo.dryrun.toml`：dry-run の出力を重ねてプレビュー（`hugo.dryrun.toml` が `build/dry-run/articles` を `content/articles` にマウント）。`.claude/launch.json` の `hugo-dryrun` でも起動できる
 - `hugo`：本番の記事だけでビルド
@@ -75,7 +78,7 @@ Hugo の要点：
 - 月別ページは `content/articles/YYYY/MM/` のセクション。collector が記事を書くときに年・月の `_index.md` も作る
 - `.NET` の用語ページは `public/technologies/.net/` になる。`actions/upload-pages-artifact` は既定でドット始まりのフォルダを除くので、`include-hidden-files: true` が必要
 
-collector の中身：`pipeline.py` が流れ全体、`fetch.py` が取得、`summarize.py` が Claude 呼び出し（structured outputs で JSON を固定）、`classify.py` が taxonomy 検証、`writer.py` が Markdown 出力、`state.py` が `state/*.json`。
+collector の中身：`pipeline.py` が流れ全体、`fetch.py` が取得、`sites.py` が技術記事の本文と反応数（Qiita・Zenn は API）、`summarize.py` が Claude 呼び出し（structured outputs で JSON を固定。フィードの `digest` に応じて項目を足す）、`classify.py` が taxonomy と Discussion 用の項目の検証、`writer.py` が Markdown 出力、`state.py` が `state/*.json`、`digest.py` が Discussion の本文、`discussions.py` が GitHub の GraphQL API。
 
 ローカル環境（Windows）：Python 3.12 は `py -3.12`、仮想環境は `.venv`（`py -3.12 -m venv .venv` で作成、`.venv/Scripts/python` で実行）。既定の `python` は 3.14 なので使わない。Hugo v0.170.1 は winget で導入済み。
 

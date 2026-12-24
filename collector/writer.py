@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
@@ -25,6 +25,8 @@ class Article:
     summary: str
     key_points: list[str]
     model: str
+    # Discussion 用の追加項目（priority、topic など）。値は文字列か文字列のリスト
+    extra: dict[str, object] = field(default_factory=dict)
 
 
 def _q(value) -> str:
@@ -54,6 +56,7 @@ def render(article: Article) -> str:
         f"technologies: {_q(article.technologies)}",
         f"sources: {_q([article.source_name])}",
         f"model: {_q(article.model)}",
+        *[f"{key}: {_q(value)}" for key, value in article.extra.items()],
         "---",
         "",
         article.summary,

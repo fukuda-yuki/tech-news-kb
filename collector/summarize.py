@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 import anthropic
 
-from .config import Taxonomy
+from .config import FALLBACK_TOPIC, DigestGuides, Taxonomy
 
 log = logging.getLogger(__name__)
 
@@ -28,6 +28,8 @@ class RawSummary:
     category: str
     technologies: list[str] = field(default_factory=list)
     new_technology_candidates: list[str] = field(default_factory=list)
+    # Discussion 用の項目（フィードの digest が releases / articles のときだけ入る）
+    digest: dict[str, str] = field(default_factory=dict)
 
 
 class SummaryError(Exception):
@@ -53,7 +55,78 @@ SYSTEM_PROMPT = """\
 """
 
 
-def build_schema(taxonomy: Taxonomy) -> dict:
+STATUSES = ["GA", "プレビュー", "改善", "廃止", "変更", "モデル", "その他"]
+PRIORITIES = ["high", "mid", "low"]
+LEVELS = ["pick", "normal", "brief", "skip"]
+
+RELEASES_PROMPT = """
+この記事は製品の更新情報（リリースノート）です。上の項目に加えて、一覧に載せるための次の項目も返してください。
+優先度の基準は末尾の YAML に書いてあります。principle（判断の軸）を最優先にしてください。
+
+- digest_title: 一覧に出す日本語の短いタイトル。40 字以内を目安に、何がどうなったかが分かるように書く。記事に複数の話があるときは、いちばん影響の大きい点（期日のある変更や廃止があればそれ）を出す。製品名・機能名は英語のまま
+- status: 記事の種類を候補から 1 つ（AI モデルの追加・有効化・廃止は「モデル」）
+- priority: high / mid / low のどれか
+- digest_summary: 何がどう変わったかを自分の言葉で。常体（〜する、〜になった）。2 文まで、合計 120 字以内。優先度によらず書く。ただし status が「モデル」のときだけ空文字にする
+- deadline: 変更の実施日や対応の期限が本文に明記されていれば YYYY-MM-DD。なければ空文字。すでに提供が始まった日（公開日）は入れない
+- availability: 使えるプラン、必要な契約、追加でかかる費用が本文に明記されているときだけ短く書く。なければ空文字。推測で書かない
+- priority_reason: その priority にした理由を 30 字以内
+"""
+
+ARTICLES_PROMPT = """
+この記事は技術記事（ブログやスライド）です。上の項目に加えて、一覧に載せるための次の項目も返してください。
+基準は末尾の YAML に書いてあります。本文は長いと途中を省いてあり（［…中略…］）、コードは［コード］に置き換えてあります。
+
+- topic: 話題を候補から 1 つ
+- level: pick / normal / brief / skip のどれか。skip は技術記事ではないもの（事件や製品の報道、企業のお知らせやお詫び、発売情報）だけに使う。中身の薄い技術記事は skip ではなく brief にする
+- about: 何についての記事かを 1 文で（50 字以内）
+- digest_summary: 筆者が言いたいこと・結論・分かったことを 3〜4 文で（250 字以内）。手法名・数字・条件・結論を具体的に書く。level が brief か skip のときは空文字にする。本文が読み取れず内容を判断できないときは、level を brief にし、about にそう書く
+- priority_reason: その level にした理由を 30 字以内
+"""
+
+
+def build_schema(taxonomy: Taxonomy, kind: str = "", topics: tuple[str, ...] = ()) -> dict:
+    schema = _base_schema(taxonomy)
+    extra: dict[str, dict] = {}
+    if kind == "releases":
+        extra = {
+            "digest_title": {"type": "string"},
+            "status": {"type": "string", "enum": STATUSES},
+            "priority": {"type": "string", "enum": PRIORITIES},
+            "digest_summary": {"type": "string"},
+            "deadline": {"type": "string"},
+            "availability": {"type": "string"},
+            "priority_reason": {"type": "string"},
+        }
+    elif kind == "articles":
+        extra = {
+            "topic": {"type": "string", "enum": list(topics) or [FALLBACK_TOPIC]},
+            "level": {"type": "string", "enum": LEVELS},
+            "about": {"type": "string"},
+            "digest_summary": {"type": "string"},
+            "priority_reason": {"type": "string"},
+        }
+    schema["properties"].update(extra)
+    schema["required"] += list(extra)
+    return schema
+
+
+def build_schema_keys(kind: str) -> list[str]:
+    if kind == "releases":
+        return ["digest_title", "status", "priority", "digest_summary", "deadline", "availability", "priority_reason"]
+    if kind == "articles":
+        return ["topic", "level", "about", "digest_summary", "priority_reason"]
+    return []
+
+
+def build_system_prompt(kind: str, guides: DigestGuides) -> str:
+    if kind == "releases":
+        return f"{SYSTEM_PROMPT}{RELEASES_PROMPT}\n<criteria>\n{guides.releases}\n</criteria>\n"
+    if kind == "articles":
+        return f"{SYSTEM_PROMPT}{ARTICLES_PROMPT}\n<criteria>\n{guides.articles}\n</criteria>\n"
+    return SYSTEM_PROMPT
+
+
+def _base_schema(taxonomy: Taxonomy) -> dict:
     return {
         "type": "object",
         "properties": {
@@ -87,19 +160,28 @@ def build_user_message(title: str, url: str, text: str) -> str:
 
 
 class ClaudeSummarizer:
-    def __init__(self, taxonomy: Taxonomy, client: anthropic.Anthropic | None = None, model: str | None = None):
+    def __init__(
+        self,
+        taxonomy: Taxonomy,
+        client: anthropic.Anthropic | None = None,
+        model: str | None = None,
+        guides: DigestGuides | None = None,
+    ):
         self.model = model or os.environ.get("CLAUDE_MODEL") or DEFAULT_MODEL
         self._client = client or anthropic.Anthropic()
+        self._taxonomy = taxonomy
+        self._guides = guides or DigestGuides()
         self._schema = build_schema(taxonomy)
 
-    def summarize(self, title: str, url: str, text: str) -> RawSummary:
+    def summarize(self, title: str, url: str, text: str, kind: str = "") -> RawSummary:
+        schema = build_schema(self._taxonomy, kind, self._guides.topics) if kind else self._schema
         try:
             response = self._client.messages.create(
                 model=self.model,
                 max_tokens=16000,
-                system=SYSTEM_PROMPT,
+                system=build_system_prompt(kind, self._guides),
                 messages=[{"role": "user", "content": build_user_message(title, url, text)}],
-                output_config={"format": {"type": "json_schema", "schema": self._schema}},
+                output_config={"format": {"type": "json_schema", "schema": schema}},
             )
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError, anthropic.NotFoundError) as e:
             raise FatalSummaryError(f"{type(e).__name__}: {e.message}") from e
@@ -118,10 +200,10 @@ class ClaudeSummarizer:
             data = json.loads(text_block.text)
         except json.JSONDecodeError as e:
             raise SummaryError(f"JSON を解析できません: {e}") from e
-        return raw_summary_from_dict(data)
+        return raw_summary_from_dict(data, kind)
 
 
-def raw_summary_from_dict(data: dict) -> RawSummary:
+def raw_summary_from_dict(data: dict, kind: str = "") -> RawSummary:
     try:
         return RawSummary(
             title_ja=str(data["title_ja"]).strip(),
@@ -130,6 +212,7 @@ def raw_summary_from_dict(data: dict) -> RawSummary:
             category=str(data["category"]).strip(),
             technologies=[str(t) for t in data.get("technologies") or []],
             new_technology_candidates=[str(t) for t in data.get("new_technology_candidates") or []],
+            digest={k: str(data.get(k) or "").strip() for k in build_schema_keys(kind)},
         )
     except (KeyError, TypeError) as e:
         raise SummaryError(f"応答の形式が想定と違います: {e}") from e
@@ -140,10 +223,32 @@ class DummySummarizer:
 
     model = DRY_RUN_MODEL
 
-    def __init__(self, taxonomy: Taxonomy):
+    def __init__(self, taxonomy: Taxonomy, guides: DigestGuides | None = None):
         self._taxonomy = taxonomy
+        self._guides = guides or DigestGuides()
 
-    def summarize(self, title: str, url: str, text: str) -> RawSummary:
+    def _digest(self, kind: str, title: str) -> dict[str, str]:
+        if kind == "releases":
+            return {
+                "digest_title": title or "(タイトルなし)",
+                "status": "その他",
+                "priority": "mid",
+                "digest_summary": "（dry-run のダミー要約）",
+                "deadline": "",
+                "availability": "",
+                "priority_reason": "dry-run",
+            }
+        if kind == "articles":
+            return {
+                "topic": (self._guides.topics or (FALLBACK_TOPIC,))[-1],
+                "level": "normal",
+                "about": "（dry-run のダミー）",
+                "digest_summary": "（dry-run のダミー要約）",
+                "priority_reason": "dry-run",
+            }
+        return {}
+
+    def summarize(self, title: str, url: str, text: str, kind: str = "") -> RawSummary:
         haystack = f" {title} {text[:2000]} ".lower()
         technologies = [
             name for name in self._taxonomy.technologies if f" {name.lower()}" in haystack
@@ -155,4 +260,5 @@ class DummySummarizer:
             category=self._taxonomy.categories[0],
             technologies=technologies,
             new_technology_candidates=[],
+            digest=self._digest(kind, title),
         )

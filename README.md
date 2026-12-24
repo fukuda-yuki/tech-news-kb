@@ -7,6 +7,9 @@
 ## できること
 
 - 毎日 06:00（日本時間）に、`config/feeds.yml` のフィードから新しい記事を集め、日本語の要約・要点・分類をつけて `content/articles/` に保存します
+- GitHub の [Discussions](https://github.com/fukuda-yuki/tech-news-kb/discussions) に、読みやすい一覧を自動で作ります
+  - **リリースノート**（月ごと）：GitHub の更新情報を 1 件ずつ、優先度（高・中・低）と短い要約、期日、利用条件つきで並べます
+  - **技術記事**（週ごと）：Qiita、Zenn、スライドなどで話題になっている記事を、話題ごとに新しい順で並べます。⭐ はおすすめです
 - サイトでは、新着一覧、カテゴリ別・技術別・ソース別・月別の一覧、索引、記事ページを見られます
 - トップページの検索欄で全文検索ができ、カテゴリ・技術・ソースで絞り込めます
 - 記事について質問したいときは、このリポジトリを Claude Code で開いて聞きます。収集した記事を根拠に、元記事の URL つきで答えます
@@ -21,13 +24,20 @@
 
 要約のときに「リストにはないが重要そうな技術名」が見つかると、`state/tag-candidates.json` に件数つきで記録されます（自動では追加しません）。件数が増えてきたものを `config/taxonomy.yml` の `technologies` に足すと、次に集めた記事から使われます。表記ゆれは `aliases` に書くと正式名にそろいます。
 
+### 優先度や「おすすめ」の付け方を直す
+
+AI が読む基準は、平易な日本語で次の 2 つに書いてあります。「これは高ではない」「この話題はもっと拾いたい」と感じたら、ここの言葉を直します（Claude Code に感想を伝えれば直します）。直した内容は次に集めた記事から効きます。
+
+- `config/priority.yml`：リリースノートの 高・中・低 の基準と、関心の高い話題
+- `config/priority-articles.yml`：技術記事の話題の一覧、おすすめ・要約つき・一行だけ の基準
+
 ### 手動で動かす
 
-GitHub の Actions → `update` → Run workflow で、すぐに収集から公開まで動きます。
+GitHub の Actions → `update` → Run workflow で、すぐに収集から Discussions の更新、公開まで動きます。
 
 ### 費用
 
-要約 1 回の上限は 50 件です（`feeds.yml` の `max_items_per_run`）。使った分は Claude Console の Cost ページで確認できます。クレジットを使い切った月は要約が止まり、残りは次の回に回ります。
+要約 1 回の上限は 300 件です（`feeds.yml` の `max_items_per_run`）。目安は、リリースノートが月 0.1 ドル未満、技術記事が月 1 ドル前後です（既定のモデルの場合）。使った分は Claude Console の Cost ページで確認できます。クレジットを使い切った月は要約が止まり、残りは次の回に回ります。
 
 ## セットアップ
 
@@ -42,7 +52,7 @@ GitHub Free では Pages を使えるのは public リポジトリだけです�
 
 | ワークフロー | いつ動くか | やること |
 | --- | --- | --- |
-| `update` | 毎日 06:00、手動実行、`main` への変更 | 記事を集めて commit（毎日と手動のときだけ）→ サイトと検索の索引を作る → 公開 |
+| `update` | 毎日 06:00、手動実行、`main` への変更 | 記事を集めて commit（毎日と手動のときだけ）→ Discussions の一覧を作り直す → サイトと検索の索引を作る → 公開 |
 | `check` | PR を出したとき | テスト（pytest）とサイトのビルドが通るかを確かめる。公開はしない |
 
 ## 手元で試す
@@ -74,12 +84,14 @@ python -m http.server 8765 --directory build/serve
 ├── docs/requirements.md      # 要件定義（迷ったらここが正）
 ├── config/
 │   ├── feeds.yml             # 収集対象のフィード
-│   └── taxonomy.yml          # カテゴリと技術タグの定義
-├── collector/                # 収集・要約スクリプト（Python）
+│   ├── taxonomy.yml          # カテゴリと技術タグの定義
+│   ├── priority.yml          # リリースノートの優先度の基準
+│   └── priority-articles.yml # 技術記事の話題と扱いの基準
+├── collector/                # 収集・要約と、Discussions の一覧を作るスクリプト（Python）
 ├── tests/                    # pytest
 ├── content/articles/         # 記事の Markdown（自動生成。これが正本）
 ├── layouts/, assets/         # Hugo テンプレートと CSS
-├── state/                    # 取り込み開始日とタグ候補（自動生成）
+├── state/                    # 取り込み開始日、タグ候補、保存しないと決めた記事（自動生成）
 ├── hugo.toml                 # サイトの設定（hugo.dryrun.toml は手元の試し用）
 ├── package.json              # 検索（Pagefind）のバージョン固定
 └── .github/workflows/        # update.yml（収集・公開）と check.yml（PR の確認）
