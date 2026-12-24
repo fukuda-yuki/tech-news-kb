@@ -14,10 +14,13 @@ settings:
   lookback_days: 7        # 初回・フィード追加時に取り込む日数
 
 feeds:
+  # ---- 公式ブログ（全記事をサイトに残す。Discussion では技術記事の一覧に入る） ----
+
   - id: github-blog
     name: GitHub Blog
     url: https://github.blog/feed/
     enabled: true
+    digest: articles
 
   - id: github-changelog
     name: GitHub Changelog
@@ -31,16 +34,19 @@ feeds:
     name: VS Code Blog
     url: https://code.visualstudio.com/feed.xml
     enabled: true
+    digest: articles
 
   - id: dotnet-blog
     name: .NET Blog
     url: https://devblogs.microsoft.com/dotnet/feed/
     enabled: true
+    digest: articles
 
   - id: visualstudio-blog
     name: Visual Studio Blog
     url: https://devblogs.microsoft.com/visualstudio/feed/
     enabled: true
+    digest: articles
 
   # ---- 技術記事（話題になっているものだけを集める） ----
 

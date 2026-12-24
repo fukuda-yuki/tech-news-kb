@@ -66,7 +66,7 @@ def test_feed_options_and_digest_guides(feeds_config):
 
     feeds = {f.id: f for f in feeds_config.feeds}
     assert feeds["github-changelog"].digest == "releases" and feeds["github-changelog"].max_pages > 1
-    assert feeds["github-blog"].digest == ""
+    assert feeds["github-blog"].digest == "articles" and not feeds["github-blog"].trending
     assert feeds["qiita-trend"].digest == "articles" and feeds["qiita-trend"].trending
     assert "itmedia.co.jp" in feeds["hatena-it"].exclude_hosts
     assert feeds["hatena-speakerdeck"].keywords == feeds["hatena-docswell"].keywords != ()

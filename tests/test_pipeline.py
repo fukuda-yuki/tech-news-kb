@@ -277,6 +277,24 @@ def test_trending_feed_filters_and_writes_digest_fields(tmp_path, taxonomy):
     assert second.calls == [] and again.written == []
 
 
+OFFICIAL_RSS = """<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>
+<item><title>製品のお知らせ</title><link>https://blog.example.com/news</link><description>%s</description>
+<pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate></item>
+</channel></rss>""" % ("本文" * 300)
+
+
+def test_own_site_feed_keeps_articles_judged_as_not_technical(tmp_path, taxonomy):
+    # 公式ブログ（trending でないフィード）は、技術記事ではないと判定されても捨てず、一行だけにする
+    official = Feed(id="official", name="Official Blog", url="https://blog.example.com/feed", digest="articles")
+    skip_list = SkipList(tmp_path / "state/skipped.json")
+    result = do_run(tmp_path, FakeFetcher(OFFICIAL_RSS.encode()), ArticleSummarizer(), taxonomy, feed=official, guides=GUIDES, skip_list=skip_list)
+    assert result.not_articles == 0 and len(result.written) == 1 and not skip_list.ids()
+    fm = front_matter(result.written[0])
+    assert fm["digest"] == "articles" and fm["level"] == "brief" and fm["digest_summary"] == ""
+    # 知らないホストでも、一覧にはフィード名で出す
+    assert fm["site_name"] == "Official Blog" and fm["sources"] == ["Official Blog"]
+
+
 class PagedFetcher(FakeFetcher):
     def __init__(self, pages):
         super().__init__(b"")

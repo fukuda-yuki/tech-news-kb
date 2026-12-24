@@ -146,7 +146,7 @@ def run(
             continue
         consecutive_failures = 0
 
-        digest = clean_digest(kind, raw.digest, guides.topics) if kind else {}
+        digest = _keep_own_site(entry.feed, clean_digest(kind, raw.digest, guides.topics)) if kind else {}
         if digest.get("level") == "skip":
             # 報道やお知らせなど。保存せず、次回以降も判定し直さない
             result.not_articles += 1
@@ -174,6 +174,17 @@ def run(
     return result
 
 
+def _keep_own_site(feed: Feed, digest: dict[str, str]) -> dict[str, str]:
+    """公式ブログのように選んで購読しているフィード（trending でないもの）は、記事を捨てない。
+
+    「技術記事ではない」（skip）と判定されても、サイトには残し、一覧では一行だけにする。
+    skip で捨てるのは、トレンドやブックマーク数で集めたフィードに混ざる報道やお知らせだけ。
+    """
+    if digest.get("level") == "skip" and not feed.trending:
+        return {**digest, "level": "brief"}
+    return digest
+
+
 def _article(*, aid, entry: FeedEntry, title, info, raw: RawSummary, digest, classified, date, collected_at, model) -> Article:
     kind = entry.feed.digest
     extra: dict[str, object] = {}
@@ -184,7 +195,9 @@ def _article(*, aid, entry: FeedEntry, title, info, raw: RawSummary, digest, cla
     if kind == "releases":
         extra["products"] = [t for t in entry.tags if t not in _RELEASE_TYPE_TAGS]
     if info is not None:
-        extra["site_name"] = info.site
+        # 公式ブログのように自分のサイトの記事だけを配るフィードは、ホスト名ではなくフィード名で表示する
+        own_site = not entry.feed.trending and not info.known_site
+        extra["site_name"] = entry.feed.name if own_site else info.site
         extra["reactions"] = info.reactions
         if info.known_site:
             source_name = info.site
@@ -285,7 +298,7 @@ def rejudge(
             continue
         consecutive_failures = 0
 
-        digest = clean_digest(kind, raw.digest, guides.topics)
+        digest = _keep_own_site(feed, clean_digest(kind, raw.digest, guides.topics))
         if digest.get("level") == "skip":
             result.not_articles += 1
             if skip_list is not None:
