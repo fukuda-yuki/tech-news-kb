@@ -108,7 +108,10 @@ jobs:
 
       - name: Update discussions
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          # Actions のトークンは Discussion を更新できないので、内容が変わると作り直す（番号が変わる）。
+          # 同じ Discussion を書き換えたいときは、Discussions を読み書きできる個人のトークンを
+          # secret の DISCUSSIONS_TOKEN に登録する
+          GITHUB_TOKEN: ${{ secrets.DISCUSSIONS_TOKEN || github.token }}
           # Settings → Variables で DISCUSSION_CATEGORY を置けば差し替えられる。空なら Announcements
           DISCUSSION_CATEGORY: ${{ vars.DISCUSSION_CATEGORY }}
         run: python -m collector.digest

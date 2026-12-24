@@ -44,7 +44,8 @@ GitHub の Actions → `update` → Run workflow で、すぐに収集から Dis
 1. Actions secret に `ANTHROPIC_API_KEY` を登録する（Max プランの月額 API クレジットをリンクした Console 組織のキー。この用途専用のキーが望ましい）。未登録のまま動くと、収集の段階で「ANTHROPIC_API_KEY が設定されていません」と出て止まります
 2. Settings → Pages → Source を「GitHub Actions」にする（設定済み）
 3. Actions から `update` ワークフローを手動実行して、動作を確認する
-4. （任意）モデルを変えたいときは Settings → Secrets and variables → Actions → Variables に `CLAUDE_MODEL` を置く
+4. （任意）Discussions の一覧は、内容が変わった日に新しく作り直されます（番号と URL が変わり、作られるたびに GitHub の通知が届きます）。同じ Discussion を書き換える形にしたいときは、Discussions を読み書きできる個人のアクセストークンを Actions secret の `DISCUSSIONS_TOKEN` に登録します
+5. （任意）モデルを変えたいときは Settings → Secrets and variables → Actions → Variables に `CLAUDE_MODEL` を置く
 
 GitHub Free では Pages を使えるのは public リポジトリだけです。GitHub Pro 以上なら private のままサイトを公開できます。サイトは検索エンジンに載らない設定にしています（`noindex` と `robots.txt`）。
 

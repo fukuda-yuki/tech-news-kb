@@ -9,8 +9,9 @@ MARKER = "<!-- tech-news-kb:releases:2026-12 -->"
 
 
 class FakeGitHub:
-    def __init__(self, discussions):
-        self.discussions = discussions  # id -> {"title", "body"}
+    def __init__(self, discussions, can_update=True):
+        self.discussions = discussions  # id -> {"title", "body", "comments"}
+        self.can_update = can_update
         self.calls = []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
@@ -24,11 +25,17 @@ class FakeGitHub:
             nodes = [{"id": k, "title": d["title"], "url": f"https://example.com/{k}"} for k, d in self.discussions.items()]
             data = {"repository": {"discussions": {"nodes": nodes}}}
         elif "node(id" in query:
-            data = {"node": {"body": self.discussions[v["id"]]["body"]}}
+            d = self.discussions[v["id"]]
+            data = {"node": {"body": d["body"], "comments": {"totalCount": d.get("comments", 0)}}}
         elif "createDiscussion" in query:
             self.discussions["new"] = {"title": v["title"], "body": v["body"]}
             data = {"createDiscussion": {"discussion": {"url": "https://example.com/new"}}}
+        elif "deleteDiscussion" in query:
+            del self.discussions[v["id"]]
+            data = {"deleteDiscussion": {"discussion": {"number": 1}}}
         elif "updateDiscussion" in query:
+            if not self.can_update:
+                return httpx.Response(200, json={"data": {"updateDiscussion": None}, "errors": [{"message": "Resource not accessible by integration"}]})
             self.discussions[v["id"]]["body"] = v["body"]
             data = {"updateDiscussion": {"discussion": {"url": f"https://example.com/{v['id']}"}}}
         else:
@@ -36,8 +43,8 @@ class FakeGitHub:
         return httpx.Response(200, json={"data": data})
 
 
-def make(discussions, category="Announcements"):
-    fake = FakeGitHub(discussions)
+def make(discussions, category="Announcements", can_update=True):
+    fake = FakeGitHub(discussions, can_update)
     client = DiscussionsClient("t0ken", "owner/repo", category, client=httpx.Client(transport=httpx.MockTransport(fake)))
     return client, fake
 
@@ -66,3 +73,20 @@ def test_missing_category_is_an_error():
     client, _ = make({}, category="News")
     with pytest.raises(DiscussionsError, match="カテゴリ"):
         client.upsert("t", MARKER, "b")
+
+
+def test_recreates_when_the_token_cannot_update():
+    title = "リリースノート 2026.12"
+    client, fake = make({"D1": {"title": title, "body": f"{MARKER}\nold"}}, can_update=False)
+    assert client.upsert(title, MARKER, f"{MARKER}\nnew") == ("作り直し", "https://example.com/new")
+    assert list(fake.discussions) == ["new"] and fake.discussions["new"]["body"] == f"{MARKER}\nnew"
+    # 内容が同じなら何もしない
+    assert client.upsert(title, MARKER, f"{MARKER}\nnew")[0] == "変更なし"
+
+
+def test_recreate_keeps_an_old_discussion_that_has_comments():
+    title = "リリースノート 2026.12"
+    client, fake = make({"D1": {"title": title, "body": f"{MARKER}\nold", "comments": 2}}, can_update=False)
+    action, url = client.upsert(title, MARKER, f"{MARKER}\nnew")
+    assert action.startswith("作り直し（") and url == "https://example.com/new"
+    assert set(fake.discussions) == {"D1", "new"}
