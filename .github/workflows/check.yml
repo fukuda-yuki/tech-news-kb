@@ -77,12 +77,12 @@ jobs:
           cats=$(gh api graphql -f query='{repository(owner:"fukuda-yuki",name:"tech-news-kb"){id discussionCategories(first:20){nodes{id name isAnswerable}}}}')
           echo "$cats"
           repo=$(echo "$cats" | jq -r .data.repository.id)
-          for name in Announcements General; do
-            cid=$(echo "$cats" | jq -r --arg n "$name" '.data.repository.discussionCategories.nodes[]|select(.name==$n)|.id')
-            echo "== $name ($cid): create"
-            out=$(gh api graphql -f query='mutation($r:ID!,$c:ID!){createDiscussion(input:{repositoryId:$r,categoryId:$c,title:"probe (will be deleted)",body:"probe"}){discussion{id number viewerCanUpdate}}}' -f r="$repo" -f c="$cid" 2>&1); echo "$out" | cut -c1-300
-            id=$(echo "$out" | jq -r .data.createDiscussion.discussion.id 2>/dev/null)
-            echo "== $name: update body"; q -f query='mutation($i:ID!){updateDiscussion(input:{discussionId:$i,body:"probe 2"}){discussion{number}}}' -f i="$id"
-            echo "== $name: update title+body"; q -f query='mutation($i:ID!){updateDiscussion(input:{discussionId:$i,title:"probe (will be deleted) 2",body:"probe 3"}){discussion{number}}}' -f i="$id"
-            echo "== $name: delete"; q -f query='mutation($i:ID!){deleteDiscussion(input:{id:$i}){discussion{number}}}' -f i="$id"
-          done
+          cid=$(echo "$cats" | jq -r '.data.repository.discussionCategories.nodes[]|select(.name=="General")|.id')
+          out=$(gh api graphql -f query='mutation($r:ID!,$c:ID!){createDiscussion(input:{repositoryId:$r,categoryId:$c,title:"probe (will be deleted)",body:"probe"}){discussion{id number}}}' -f r="$repo" -f c="$cid" 2>&1); echo "$out" | cut -c1-300
+          id=$(echo "$out" | jq -r .data.createDiscussion.discussion.id); num=$(echo "$out" | jq -r .data.createDiscussion.discussion.number)
+          echo "== REST get"; gh api "repos/fukuda-yuki/tech-news-kb/discussions/$num" --jq '{number,title}' 2>&1 | cut -c1-300
+          echo "== REST patch body"; gh api -X PATCH "repos/fukuda-yuki/tech-news-kb/discussions/$num" -f body="probe via REST" --jq '{number,body}' 2>&1 | cut -c1-300
+          echo "== add comment"; c=$(gh api graphql -f query='mutation($i:ID!){addDiscussionComment(input:{discussionId:$i,body:"c1"}){comment{id}}}' -f i="$id" 2>&1); echo "$c" | cut -c1-300
+          cm=$(echo "$c" | jq -r .data.addDiscussionComment.comment.id)
+          echo "== update comment"; q -f query='mutation($i:ID!){updateDiscussionComment(input:{commentId:$i,body:"c2"}){comment{id}}}' -f i="$cm"
+          echo "== delete"; q -f query='mutation($i:ID!){deleteDiscussion(input:{id:$i}){discussion{number}}}' -f i="$id"
