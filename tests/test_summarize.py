@@ -106,7 +106,9 @@ def test_digest_schema_and_prompt_depend_on_the_kind(taxonomy):
 def test_clean_digest_replaces_unknown_values():
     from collector.classify import clean_digest
 
-    r = clean_digest("releases", {"priority": "urgent", "status": "モデル", "deadline": "来月", "digest_summary": "x", "availability": ""})
-    assert (r["priority"], r["deadline"], r["digest_summary"]) == ("mid", "", "")
+    r = clean_digest("releases", {"priority": "urgent", "status": "GA", "deadline": "来月", "digest_summary": "x", "availability": ""})
+    assert (r["priority"], r["deadline"], r["digest_summary"]) == ("mid", "", "x")
+    m = clean_digest("releases", {"priority": "high", "status": "モデル", "deadline": "2027-01-05", "digest_summary": "x"})
+    assert (m["priority"], m["deadline"], m["digest_summary"]) == ("low", "2027-01-05", "")
     a = clean_digest("articles", {"topic": "謎", "level": "brief", "about": "a", "digest_summary": "x"}, ("テスト・品質", "その他"))
     assert (a["topic"], a["level"], a["digest_summary"]) == ("その他", "brief", "")

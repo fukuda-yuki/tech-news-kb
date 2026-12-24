@@ -13,7 +13,7 @@ from . import JST
 
 from .config import ConfigError, load_digest_guides, load_feeds, load_taxonomy
 from .fetch import Fetcher
-from .pipeline import run
+from .pipeline import rejudge, run
 from .state import FeedState, SkipList, TagCandidates
 from .summarize import ClaudeSummarizer, DummySummarizer
 
@@ -33,6 +33,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--out", type=Path, help=f"Markdown の出力先（既定 {DEFAULT_OUT}）")
     p.add_argument("--limit", type=int, help="この回に要約する件数の上限（feeds.yml の設定を上書き）")
     p.add_argument("--feed", action="append", dest="feeds", help="対象のフィード id（複数指定可）")
+    p.add_argument(
+        "--rejudge",
+        choices=["releases", "articles", "all"],
+        help="新しい記事は集めず、保存済みの記事を今の基準で要約・判定し直す（config/priority*.yml を直したあとに使う）",
+    )
+    p.add_argument("--rejudge-days", type=int, default=31, help="判定し直す対象：直近この日数に取り込んだ記事（既定 31）")
     p.add_argument("--root", type=Path, default=Path("."), help="リポジトリのルート")
     p.add_argument("-v", "--verbose", action="store_true")
     return p.parse_args(argv)
@@ -71,6 +77,32 @@ def main(argv: list[str] | None = None) -> int:
     log.info("model=%s out=%s", summarizer.model, out_dir)
 
     fetcher = Fetcher()
+    if args.rejudge:
+        try:
+            redone = rejudge(
+                kinds={"releases", "articles"} if args.rejudge == "all" else {args.rejudge},
+                feeds_config=feeds_config,
+                taxonomy=taxonomy,
+                fetcher=fetcher,
+                summarizer=summarizer,
+                out_dir=out_dir,
+                guides=guides,
+                skip_list=skip_list,
+                days=args.rejudge_days,
+            )
+        finally:
+            fetcher.close()
+        if not args.dry_run:
+            skip_list.save(datetime.now(JST))
+        log.info(
+            "判定し直し: 書き直し %d 件 / 元のまま %d 件 / 記事でないため削除 %d 件%s",
+            len(redone.written),
+            redone.failed,
+            redone.not_articles,
+            " / LLM 呼び出しを途中で打ち切り" if redone.aborted else "",
+        )
+        return 0
+
     try:
         result = run(
             feeds_config=feeds_config,

@@ -77,6 +77,8 @@ def clean_digest(kind: str, digest: dict[str, str], topics: tuple[str, ...] = ()
         if not _DATE_RE.match(d.get("deadline", "")):
             d["deadline"] = ""
         if d["status"] == "モデル":
+            # AI モデルの追加・廃止は、中身にかかわらず低。タイトルで分かるので要約も付けない
+            d["priority"] = "low"
             d["digest_summary"] = ""
     elif kind == "articles":
         if d.get("topic") not in topics:

@@ -6,7 +6,7 @@ import yaml
 from collector import JST
 from collector.config import DigestGuides, FeedsConfig, Feed, Settings
 from collector.fetch import parse_feed
-from collector.pipeline import run
+from collector.pipeline import rejudge, run
 from collector.state import FeedState, SkipList, TagCandidates
 from collector.summarize import DummySummarizer, RawSummary, SummaryError
 
@@ -319,3 +319,44 @@ def test_paged_feed_goes_back_until_it_meets_old_or_known_entries(tmp_path, taxo
     fetcher.urls.clear()
     do_run(tmp_path, fetcher, DummySummarizer(taxonomy, GUIDES), taxonomy, feed=feed, guides=GUIDES)
     assert fetcher.urls == ["https://example.com/feed"]
+
+
+class RejudgeFetcher(FakeFetcher):
+    def __init__(self, texts):
+        super().__init__(b"")
+        self.texts = texts
+
+    def fetch_article_text(self, url):
+        return self.texts.get(url, "")
+
+
+class StricterSummarizer:
+    model = "fake-2"
+
+    def summarize(self, title, url, text, kind=""):
+        digest = {"digest_title": f"新: {title}", "status": "モデル", "priority": "high", "digest_summary": "x",
+                  "deadline": "", "availability": "", "priority_reason": "r"}
+        return RawSummary(title_ja=title, summary_ja="新しい要約", key_points=[], category="新機能・アップデート", digest=digest)
+
+
+def test_rejudge_rewrites_saved_articles_in_place(tmp_path, taxonomy):
+    feed = Feed(id="changelog", name="Changelog", url="https://example.com/feed", digest="releases")
+    pages = {"https://example.com/feed": _rss(("a", "Mon, 30 Nov 2026 01:00:00 GMT"), ("b", "Sun, 29 Nov 2026 01:00:00 GMT"))}
+    first = do_run(tmp_path, PagedFetcher(pages), DummySummarizer(taxonomy, GUIDES), taxonomy, feed=feed, guides=GUIDES)
+    before = {p: front_matter(p) for p in first.written}
+
+    fetcher = RejudgeFetcher({"https://example.com/a": "本文" * 200})  # b は取り直せない
+    result = rejudge(
+        kinds={"releases"}, feeds_config=FeedsConfig(settings=Settings(), feeds=[feed]), taxonomy=taxonomy,
+        fetcher=fetcher, summarizer=StricterSummarizer(), out_dir=tmp_path / "articles", guides=GUIDES, now=NOW,
+    )
+    assert len(result.written) == 1 and result.failed == 1
+    path = result.written[0]
+    after = front_matter(path)
+    assert after["original_title"] == "a" and after["digest_title"] == "新: a" and after["model"] == "fake-2"
+    # AI モデルの記事は、返ってきた値にかかわらず低・要約なし
+    assert (after["priority"], after["digest_summary"]) == ("low", "")
+    # 入った日・公開日・製品名は変えない
+    assert (after["collected_at"], after["date"], after["products"]) == (before[path]["collected_at"], before[path]["date"], ["Copilot"])
+    other = next(p for p in first.written if p != path)
+    assert front_matter(other) == before[other]

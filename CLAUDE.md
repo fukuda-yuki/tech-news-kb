@@ -56,6 +56,7 @@ Windows では `python` / `pytest` を `.venv/Scripts/python` / `.venv/Scripts/p
 - `pip install -r requirements.txt`
 - `python -m collector --dry-run`：LLM を呼ばずダミー要約で `build/dry-run/articles/` に出力（`state/` は更新しない）。`--feed <id>` で 1 フィードだけ、`--limit N` で件数上限
 - `python -m collector`：本番。`ANTHROPIC_API_KEY` が必要。`content/articles/` と `state/` を更新する
+- `python -m collector --rejudge all`：新しい記事は集めず、直近 31 日に取り込んだ Discussion 向けの記事を、今の基準で要約・判定し直す（`releases` / `articles` だけも可。API を件数ぶん呼ぶ）
 - `python -m collector.digest --dry-run --articles build/dry-run/articles`：Discussion の本文を `build/digest/` に書き出す（GitHub には送らない）。`--dry-run` なしは `GITHUB_TOKEN` と `GITHUB_REPOSITORY` が必要
 - `pytest`（1 件だけ：`pytest tests/test_pipeline.py::test_second_run_creates_no_duplicates`）
 - `hugo server --config hugo.toml,hugo.dryrun.toml`：dry-run の出力を重ねてプレビュー（`hugo.dryrun.toml` が `build/dry-run/articles` を `content/articles` にマウント）。`.claude/launch.json` の `hugo-dryrun` でも起動できる
