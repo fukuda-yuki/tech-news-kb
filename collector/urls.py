@@ -44,3 +44,17 @@ def normalize_url(url: str) -> str:
 def article_id(url: str) -> str:
     """正規化 URL の SHA-256 の先頭 12 桁。"""
     return hashlib.sha256(normalize_url(url).encode("utf-8")).hexdigest()[:12]
+
+
+def strip_tracking(url: str) -> str:
+    """追跡用クエリだけを除く。保存する元記事 URL をきれいにするために使う。"""
+    parts = urlsplit(url.strip())
+    pairs = parse_qsl(parts.query, keep_blank_values=True)
+    kept = [(k, v) for k, v in pairs if not _is_tracking(k)]
+    if len(kept) == len(pairs):
+        return url.strip()
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(kept), parts.fragment))
+
+
+def host_of(url: str) -> str:
+    return urlsplit(url).netloc.lower()

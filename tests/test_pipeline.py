@@ -4,10 +4,10 @@ import httpx
 import yaml
 
 from collector import JST
-from collector.config import FeedsConfig, Feed, Settings
+from collector.config import DigestGuides, FeedsConfig, Feed, Settings
 from collector.fetch import parse_feed
 from collector.pipeline import run
-from collector.state import FeedState, TagCandidates
+from collector.state import FeedState, SkipList, TagCandidates
 from collector.summarize import DummySummarizer, RawSummary, SummaryError
 
 NOW = datetime(2026, 12, 1, 6, 0, tzinfo=JST)
@@ -29,7 +29,7 @@ class FakeFetcher:
 
 def do_run(tmp_path, fetcher, summarizer, taxonomy, **kw):
     return run(
-        feeds_config=FeedsConfig(settings=Settings(max_items_per_run=50, lookback_days=7), feeds=[FEED]),
+        feeds_config=FeedsConfig(settings=Settings(max_items_per_run=50, lookback_days=7), feeds=[kw.pop("feed", FEED)]),
         taxonomy=taxonomy,
         fetcher=fetcher,
         summarizer=summarizer,
@@ -212,3 +212,110 @@ def test_short_feed_text_is_replaced_by_article_page(tmp_path, taxonomy, sample_
     assert summarizer.texts[".NET 11 Preview 1"] == page
     # 本文が十分長い記事はフィードの本文のまま
     assert summarizer.texts["Copilot agent mode in VS Code"].startswith("GitHub Copilot now supports")
+
+
+HATENA_RDF = """<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="http://purl.org/rss/1.0/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+ xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:hatena="http://www.hatena.ne.jp/info/xmlns#">
+<channel rdf:about="https://b.hatena.ne.jp/hotentry/it"><title>hot</title><link>https://b.hatena.ne.jp/hotentry/it</link></channel>
+<item rdf:about="https://tech.example.co.jp/entry/load-test"><title>負荷試験のやり方</title>
+ <link>https://tech.example.co.jp/entry/load-test?utm_source=feed</link><description>%s</description>
+ <dc:date>2026-06-01T00:00:00Z</dc:date><hatena:bookmarkcount>86</hatena:bookmarkcount></item>
+<item rdf:about="https://news.example.com/a"><title>情報漏えいのお知らせ</title>
+ <link>https://news.example.com/a</link><description>%s</description>
+ <dc:date>2026-11-30T00:00:00Z</dc:date><hatena:bookmarkcount>300</hatena:bookmarkcount></item>
+<item rdf:about="https://www.itmedia.example/n"><title>報道</title>
+ <link>https://www.itmedia.example/n</link><description>x</description>
+ <dc:date>2026-11-30T00:00:00Z</dc:date><hatena:bookmarkcount>50</hatena:bookmarkcount></item>
+<item rdf:about="https://slides.example.com/few"><title>ブックマークの少ないスライド</title>
+ <link>https://slides.example.com/few</link><description>x</description>
+ <dc:date>2026-11-30T00:00:00Z</dc:date><hatena:bookmarkcount>2</hatena:bookmarkcount></item>
+<item rdf:about="https://slides.example.com/copilot"><title>Copilot の話（ブックマークは少ない）</title>
+ <link>https://slides.example.com/copilot</link><description>%s</description>
+ <dc:date>2026-11-30T00:00:00Z</dc:date><hatena:bookmarkcount>3</hatena:bookmarkcount></item>
+</rdf:RDF>""" % (("本文" * 300,) * 3)
+
+TREND = Feed(
+    id="hatena-it", name="はてなブックマーク IT", url="https://example.com/hot.rss", digest="articles", trending=True,
+    min_bookmarks=10, keywords=("Copilot",), exclude_hosts=("itmedia.example",),
+)
+GUIDES = DigestGuides(releases="principle: r", articles="principle: a", topics=("テスト・品質", "その他"))
+
+
+class ArticleSummarizer:
+    model = "fake"
+
+    def __init__(self):
+        self.calls = []
+
+    def summarize(self, title, url, text, kind=""):
+        self.calls.append((title, kind))
+        level = "skip" if "お知らせ" in title else "pick"
+        digest = {"topic": "テスト・品質", "level": level, "about": "負荷試験の進め方", "digest_summary": "目標を先に決める。", "priority_reason": "具体的"}
+        return RawSummary(title_ja=title, summary_ja="要約", key_points=[], category="解説・考察", digest=digest)
+
+
+def test_trending_feed_filters_and_writes_digest_fields(tmp_path, taxonomy):
+    skip_list = SkipList(tmp_path / "state/skipped.json")
+    summarizer = ArticleSummarizer()
+    result = do_run(tmp_path, FakeFetcher(HATENA_RDF.encode()), summarizer, taxonomy, feed=TREND, guides=GUIDES, skip_list=skip_list)
+    # 報道サイトとブックマークの少ないスライドは要約に回さない。キーワードに合うものは回す
+    assert [c[0] for c in summarizer.calls] == ["負荷試験のやり方", "情報漏えいのお知らせ", "Copilot の話（ブックマークは少ない）"]
+    assert {c[1] for c in summarizer.calls} == {"articles"}
+    # 技術記事ではないと判定されたものは保存せず、次回は判定もしない
+    assert result.not_articles == 1 and len(result.written) == 2
+    fm = next(f for f in map(front_matter, result.written) if f["title"] == "負荷試験のやり方")
+    assert fm["source_url"] == "https://tech.example.co.jp/entry/load-test"  # 追跡用のクエリは落とす
+    assert fm["digest"] == "articles" and fm["level"] == "pick" and fm["topic"] == "テスト・品質"
+    assert fm["site_name"] == "tech.example.co.jp" and fm["reactions"] == "ブックマーク 86"
+    assert fm["sources"] == ["はてなブックマーク IT"]
+    # 公開日が古くても、話題になっていれば取り込む
+    assert fm["date"].year == 2026 and fm["date"].month == 6
+
+    second = ArticleSummarizer()
+    again = do_run(tmp_path, FakeFetcher(HATENA_RDF.encode()), second, taxonomy, feed=TREND, guides=GUIDES, skip_list=skip_list)
+    assert second.calls == [] and again.written == []
+
+
+class PagedFetcher(FakeFetcher):
+    def __init__(self, pages):
+        super().__init__(b"")
+        self.pages = pages
+        self.urls = []
+
+    def fetch_feed(self, feed):
+        self.urls.append(feed.url)
+        page = self.pages.get(feed.url)
+        if page is None:
+            raise httpx.HTTPError("404")
+        return parse_feed(feed, page)
+
+
+def _rss(*items):
+    body = "".join(
+        f"<item><title>{t}</title><link>https://example.com/{t}</link><pubDate>{d}</pubDate>"
+        f"<category>Improvement</category><category>Copilot</category><description>{'x' * 600}</description></item>"
+        for t, d in items
+    )
+    return f'<?xml version="1.0"?><rss version="2.0"><channel><title>c</title>{body}</channel></rss>'.encode()
+
+
+def test_paged_feed_goes_back_until_it_meets_old_or_known_entries(tmp_path, taxonomy):
+    feed = Feed(id="changelog", name="Changelog", url="https://example.com/feed", digest="releases", lookback_days=20, max_pages=5)
+    pages = {
+        "https://example.com/feed": _rss(("a", "Mon, 30 Nov 2026 01:00:00 GMT"), ("b", "Sun, 29 Nov 2026 01:00:00 GMT")),
+        "https://example.com/feed?paged=2": _rss(("c", "Fri, 20 Nov 2026 01:00:00 GMT"), ("old", "Sun, 01 Nov 2026 01:00:00 GMT")),
+        "https://example.com/feed?paged=3": _rss(("older", "Thu, 01 Oct 2026 01:00:00 GMT")),
+    }
+    fetcher = PagedFetcher(pages)
+    result = do_run(tmp_path, fetcher, DummySummarizer(taxonomy, GUIDES), taxonomy, feed=feed, guides=GUIDES)
+    assert fetcher.urls == ["https://example.com/feed", "https://example.com/feed?paged=2"]
+    assert len(result.written) == 3
+    fm = front_matter(result.written[0])
+    assert fm["digest"] == "releases" and fm["priority"] == "mid"
+    assert fm["products"] == ["Copilot"]  # 種別のカテゴリは製品名から除く
+
+    # 2 回目は 1 ページ目がすべて保存済みなので、先のページは見に行かない
+    fetcher.urls.clear()
+    do_run(tmp_path, fetcher, DummySummarizer(taxonomy, GUIDES), taxonomy, feed=feed, guides=GUIDES)
+    assert fetcher.urls == ["https://example.com/feed"]

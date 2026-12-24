@@ -1,5 +1,6 @@
-# 毎日フィードを集めて要約し（collect）、サイトを作り（build）、GitHub Pages に公開する（deploy）。
-# GITHUB_TOKEN で push しても別のワークフローは起動しないため、3 つのジョブを 1 本にまとめている。
+# 毎日フィードを集めて要約し（collect）、Discussions の一覧を作り直し（digest）、
+# サイトを作り（build）、GitHub Pages に公開する（deploy）。
+# GITHUB_TOKEN で push しても別のワークフローは起動しないため、ジョブを 1 本にまとめている。
 name: update
 
 on:
@@ -31,7 +32,8 @@ jobs:
     # main への push（人の変更）ではサイトを作り直すだけにする
     if: github.event_name != 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # 初回は 1 か月ぶんのリリースノートと話題の記事をまとめて要約するので長めに取る
+    timeout-minutes: 60
     permissions:
       contents: write
     outputs:
@@ -70,6 +72,35 @@ jobs:
             git push -q origin HEAD:main
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  digest:
+    needs: collect
+    # Discussions の「リリースノート」「技術記事」を記事の Markdown から作り直す。
+    # 収集に失敗した回は触らない。ここが失敗してもサイトの公開（build / deploy）は続く
+    if: ${{ !cancelled() && needs.collect.result != 'failure' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      discussions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.collect.outputs.sha || github.sha }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Update discussions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Settings → Variables で DISCUSSION_CATEGORY を置けば差し替えられる。空なら Announcements
+          DISCUSSION_CATEGORY: ${{ vars.DISCUSSION_CATEGORY }}
+        run: python -m collector.digest
 
   build:
     needs: collect

@@ -59,3 +59,18 @@ def test_alias_lookup_is_case_insensitive(tmp_path):
 def test_invalid_taxonomy_is_rejected(tmp_path, text):
     with pytest.raises(ConfigError):
         load_taxonomy(write(tmp_path, "taxonomy.yml", text))
+
+
+def test_feed_options_and_digest_guides(feeds_config):
+    from collector.config import load_digest_guides
+
+    feeds = {f.id: f for f in feeds_config.feeds}
+    assert feeds["github-changelog"].digest == "releases" and feeds["github-changelog"].max_pages > 1
+    assert feeds["github-blog"].digest == ""
+    assert feeds["qiita-trend"].digest == "articles" and feeds["qiita-trend"].trending
+    assert "itmedia.co.jp" in feeds["hatena-it"].exclude_hosts
+    assert feeds["hatena-speakerdeck"].keywords == feeds["hatena-docswell"].keywords != ()
+
+    guides = load_digest_guides(ROOT)
+    assert guides.topics[0] == "GitHub Copilot" and guides.topics[-1] == "その他"
+    assert "principle" in guides.releases and "principle" in guides.articles

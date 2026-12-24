@@ -10,7 +10,7 @@ import calendar
 import logging
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
@@ -20,6 +20,7 @@ import lxml.html
 import trafilatura
 
 from .config import Feed
+from .urls import strip_tracking
 
 log = logging.getLogger(__name__)
 
@@ -36,6 +37,8 @@ class FeedEntry:
     link: str
     published: datetime | None  # UTC。フィードに日時がなければ None
     text: str  # HTML を除いたフィード上の本文・概要
+    tags: list[str] = field(default_factory=list)  # フィードに付いているカテゴリ名
+    bookmarks: int | None = None  # はてなブックマークのフィードにある件数
 
 
 class Fetcher:
@@ -72,6 +75,9 @@ class Fetcher:
         response.raise_for_status()
         return response
 
+    def get_json(self, url: str):
+        return self.get(url).json()
+
     def fetch_feed(self, feed: Feed) -> list[FeedEntry]:
         response = self.get(feed.url)
         return parse_feed(feed, response.content)
@@ -100,9 +106,11 @@ def parse_feed(feed: Feed, content: bytes) -> list[FeedEntry]:
             FeedEntry(
                 feed=feed,
                 title=_collapse(e.get("title", "")),
-                link=link,
+                link=strip_tracking(link),
                 published=_entry_datetime(e),
                 text=_entry_text(e),
+                tags=[t for t in (_collapse(tag.get("term") or "") for tag in e.get("tags") or []) if t],
+                bookmarks=_bookmarks(e),
             )
         )
     return entries
@@ -114,6 +122,14 @@ def _entry_datetime(entry) -> datetime | None:
         if value:
             return datetime.fromtimestamp(calendar.timegm(value), tz=timezone.utc)
     return None
+
+
+def _bookmarks(entry) -> int | None:
+    value = entry.get("hatena_bookmarkcount")
+    try:
+        return int(value) if value is not None else None
+    except (TypeError, ValueError):
+        return None
 
 
 def _entry_text(entry) -> str:

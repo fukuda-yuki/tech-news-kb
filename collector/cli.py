@@ -6,12 +6,15 @@ import argparse
 import logging
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
-from .config import ConfigError, load_feeds, load_taxonomy
+from . import JST
+
+from .config import ConfigError, load_digest_guides, load_feeds, load_taxonomy
 from .fetch import Fetcher
 from .pipeline import run
-from .state import FeedState, TagCandidates
+from .state import FeedState, SkipList, TagCandidates
 from .summarize import ClaudeSummarizer, DummySummarizer
 
 log = logging.getLogger("collector")
@@ -51,7 +54,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         feeds_config = load_feeds(root / "config/feeds.yml")
         taxonomy = load_taxonomy(root / "config/taxonomy.yml")
-    except (ConfigError, OSError) as e:
+        guides = load_digest_guides(root)
+    except (ConfigError, OSError, ValueError) as e:
         log.error("設定を読み込めません: %s", e)
         return 2
 
@@ -62,7 +66,8 @@ def main(argv: list[str] | None = None) -> int:
     out_dir = root / (args.out or (DRY_RUN_OUT if args.dry_run else DEFAULT_OUT))
     feed_state = FeedState(root / "state/feeds.json")
     tag_candidates = TagCandidates(root / "state/tag-candidates.json")
-    summarizer = DummySummarizer(taxonomy) if args.dry_run else ClaudeSummarizer(taxonomy)
+    skip_list = SkipList(root / "state/skipped.json")
+    summarizer = DummySummarizer(taxonomy, guides) if args.dry_run else ClaudeSummarizer(taxonomy, guides=guides)
     log.info("model=%s out=%s", summarizer.model, out_dir)
 
     fetcher = Fetcher()
@@ -77,6 +82,8 @@ def main(argv: list[str] | None = None) -> int:
             tag_candidates=tag_candidates,
             max_items=args.limit,
             feed_ids=args.feeds,
+            guides=guides,
+            skip_list=skip_list,
         )
     finally:
         fetcher.close()
@@ -84,13 +91,15 @@ def main(argv: list[str] | None = None) -> int:
     if not args.dry_run:
         feed_state.save()
         tag_candidates.save()
+        skip_list.save(datetime.now(JST))
 
     log.info(
-        "完了: 新規 %d 件 / 既存スキップ %d 件 / 失敗 %d 件 / 次回へ %d 件%s",
+        "完了: 新規 %d 件 / 既存スキップ %d 件 / 失敗 %d 件 / 次回へ %d 件 / 記事でないため除外 %d 件%s",
         len(result.written),
         result.skipped_existing,
         result.failed,
         result.deferred,
+        result.not_articles,
         " / LLM 呼び出しを途中で打ち切り" if result.aborted else "",
     )
     if result.feed_errors:
