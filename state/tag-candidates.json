@@ -1,4 +1,14 @@
 {
+  ".NET MAUI Community Toolkit": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "ADK": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "AI BPR": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -30,6 +40,11 @@
     "last_seen": "2026-12-25"
   },
   "AWS": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS CLI": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -170,7 +185,7 @@
     "last_seen": "2026-12-25"
   },
   "Amazon Bedrock": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -189,6 +204,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Amazon CloudFront": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Amazon CloudWatch Logs": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -196,6 +216,21 @@
   },
   "Amazon Cognito": {
     "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon ECS": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon Nova Lite": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon Nova Micro": {
+    "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -224,6 +259,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Aqua Voice": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Assisted ツール実行許可モード": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -234,7 +274,17 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Awesome Copilot": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Azure DevOps": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Azure DevOps Server": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -289,12 +339,32 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Calnex Paragon-X": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CameraView": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "CameraX": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Change Groups": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cisco 8000": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cisco CML": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -309,13 +379,23 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Cisco Meraki": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Claude Agent SDK": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Claude Analytics API": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Claude Code": {
-    "count": 3,
+    "count": 5,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -325,11 +405,16 @@
     "last_seen": "2026-12-25"
   },
   "Claude Projects": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Claude Sonnet 5.6": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Claude デスクトップアプリの Scheduled 機能": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -365,7 +450,7 @@
     "last_seen": "2026-12-25"
   },
   "CodeQL": {
-    "count": 2,
+    "count": 3,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -374,7 +459,17 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Codex CLI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "CommunityToolkit.Maui.Camera": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Confluence": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -405,7 +500,7 @@
     "last_seen": "2026-12-25"
   },
   "Copilot SDK": {
-    "count": 5,
+    "count": 6,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -430,6 +525,11 @@
     "last_seen": "2026-12-25"
   },
   "Coruna": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CrewAI": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -624,8 +724,13 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
-  "Git": {
+  "Genkit": {
     "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Git": {
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -659,13 +764,18 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
-  "GitHub Copilot Fusion": {
+  "GitHub Copilot Evals": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
-  "GitHub Copilot app": {
+  "GitHub Copilot Fusion": {
     "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Copilot app": {
+    "count": 3,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -754,6 +864,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "HitoBench": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Hono": {
     "count": 2,
     "first_seen": "2026-12-25",
@@ -765,6 +880,21 @@
     "last_seen": "2026-12-25"
   },
   "HonoX": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "IGMP Snooping": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "IOSvL2": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "IXIA": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -799,6 +929,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Jira": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "KCNA": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -820,6 +955,11 @@
     "last_seen": "2026-12-25"
   },
   "Keychron Launcher": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Keysight": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -854,6 +994,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "LangGraph": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Lean": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -884,6 +1029,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "LlamaIndex": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "MAI Code 2 Flash": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -904,6 +1054,16 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Mastra": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Meraki AI Assistant": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "MicroVMs": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -920,27 +1080,27 @@
     "last_seen": "2026-12-25"
   },
   "Microsoft Agent Framework": {
-    "count": 1,
+    "count": 3,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Microsoft.Extensions.AI": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Microsoft.Extensions.DataIngestion": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Microsoft.Extensions.DocumentExtraction": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Microsoft.Extensions.VectorData": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -974,12 +1134,27 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "New Relic AI Monitoring": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "New Relic Preflight": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Nova": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "OAuth apps": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "OCI Base Database Service": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -999,12 +1174,22 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "OpenAI Agents SDK": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "OpenCode": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "OpenFGA": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Oracle Database": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1054,17 +1239,27 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Pydantic AI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "QMK Toolbox": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Qubot": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Qwen": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Rancher Desktop": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1076,6 +1271,11 @@
   },
   "Remoco": {
     "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Rex": {
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -1095,6 +1295,11 @@
     "last_seen": "2026-12-25"
   },
   "SMBCセーフティパス": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "SQL Server": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1149,8 +1354,13 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
-  "Strands Agents": {
+  "Stocktake": {
     "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Strands Agents": {
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -1165,6 +1375,11 @@
     "last_seen": "2026-12-25"
   },
   "Temurin JDK": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Terraform": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1185,6 +1400,11 @@
     "last_seen": "2026-12-25"
   },
   "Uvin": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Vally": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1239,13 +1459,18 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Worktrunk": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Xcode": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "ZXing.Net": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -1309,6 +1534,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "ghq": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "git worktree": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1324,7 +1554,22 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "herdr": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "iPhone Duo": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "kaioken": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "lazygit": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1350,6 +1595,11 @@
     "last_seen": "2026-12-25"
   },
   "process-compose": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "pstack": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1385,6 +1635,11 @@
     "last_seen": "2026-12-25"
   },
   "vCluster": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "はてなパークス": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
