@@ -7,6 +7,12 @@ on:
   schedule:
     - cron: "0 21 * * *" # 毎日 06:00 JST
   workflow_dispatch:
+    inputs:
+      rejudge:
+        description: "保存済みの記事を今の基準で判定し直す（基準を直したあとに使う）"
+        type: choice
+        default: none
+        options: [none, releases, articles, all]
   push:
     branches: [main]
 
@@ -53,7 +59,12 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Settings → Variables で CLAUDE_MODEL を置けば差し替えられる。空なら collector の既定
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
-        run: python -m collector
+          REJUDGE: ${{ inputs.rejudge }}
+        run: |
+          if [ -n "${REJUDGE}" ] && [ "${REJUDGE}" != "none" ]; then
+            python -m collector --rejudge "${REJUDGE}"
+          fi
+          python -m collector
 
       - name: Commit new articles
         id: commit

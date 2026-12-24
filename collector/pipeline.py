@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -18,7 +19,7 @@ from .sites import enrich
 from .state import FeedState, SkipList, TagCandidates
 from .summarize import FatalSummaryError, RawSummary, SummaryError
 from .urls import article_id, host_of
-from .writer import Article, existing_ids, write
+from .writer import Article, article_files, existing_ids, read_front_matter, render, write
 
 log = logging.getLogger(__name__)
 
@@ -156,36 +157,156 @@ def run(
 
         classified = classify(raw, taxonomy, context=f"({entry.link})")
         tag_candidates.add(classified.candidates, now)
-        extra: dict[str, object] = {}
-        source_name = entry.feed.name
-        if kind:
-            extra["digest"] = kind
-            extra.update(digest)
-        if kind == "releases":
-            extra["products"] = [t for t in entry.tags if t not in _RELEASE_TYPE_TAGS]
-        if info is not None:
-            extra["site_name"] = info.site
-            extra["reactions"] = info.reactions
-            if info.known_site:
-                source_name = info.site
-        article = Article(
-            id=aid,
-            title=raw.title_ja or title,
-            original_title=title,
-            source_url=entry.link,
-            feed_id=entry.feed.id,
-            source_name=source_name,
+        article = _article(
+            aid=aid,
+            entry=entry,
+            title=title,
+            info=info,
+            raw=raw,
+            digest=digest,
+            classified=classified,
             date=(info.published if info is not None and info.published else None) or entry.published or now,
             collected_at=now,
-            categories=classified.categories,
-            technologies=classified.technologies,
-            summary=raw.summary_ja,
-            key_points=classified.key_points,
             model=summarizer.model,
-            extra=extra,
         )
         result.written.append(write(out_dir, article))
 
+    return result
+
+
+def _article(*, aid, entry: FeedEntry, title, info, raw: RawSummary, digest, classified, date, collected_at, model) -> Article:
+    kind = entry.feed.digest
+    extra: dict[str, object] = {}
+    source_name = entry.feed.name
+    if kind:
+        extra["digest"] = kind
+        extra.update(digest)
+    if kind == "releases":
+        extra["products"] = [t for t in entry.tags if t not in _RELEASE_TYPE_TAGS]
+    if info is not None:
+        extra["site_name"] = info.site
+        extra["reactions"] = info.reactions
+        if info.known_site:
+            source_name = info.site
+    return Article(
+        id=aid,
+        title=raw.title_ja or title,
+        original_title=title,
+        source_url=entry.link,
+        feed_id=entry.feed.id,
+        source_name=source_name,
+        date=date,
+        collected_at=collected_at,
+        categories=classified.categories,
+        technologies=classified.technologies,
+        summary=raw.summary_ja,
+        key_points=classified.key_points,
+        model=model,
+        extra=extra,
+    )
+
+
+# 判定し直すときに、本文がこれより短ければ元のままにする（ページが消えた、取得を断られた など）
+MIN_REJUDGE_TEXT = 200
+_BOOKMARKS_RE = re.compile(r"ブックマーク (\d+)")
+
+
+def rejudge(
+    *,
+    kinds: set[str],
+    feeds_config: FeedsConfig,
+    taxonomy: Taxonomy,
+    fetcher,
+    summarizer: Summarizer,
+    out_dir: Path,
+    guides: DigestGuides,
+    skip_list: SkipList | None = None,
+    now: datetime | None = None,
+    days: int = 31,
+) -> RunResult:
+    """保存済みの記事を、今の基準でもう一度要約・判定して書き直す。
+
+    対象は Discussion に載せる記事のうち、直近 days 日に取り込んだもの。本文は元記事から取り直す。
+    取り直せなかった記事と、要約に失敗した記事は元のまま残す。
+    """
+    now = now or datetime.now(JST)
+    since = now - timedelta(days=days)
+    feeds = {f.id: f for f in feeds_config.feeds}
+    result = RunResult()
+    consecutive_failures = 0
+    for path in article_files(out_dir):
+        meta = read_front_matter(path)
+        if not meta or meta.get("digest") not in kinds or not meta.get("source_url"):
+            continue
+        kind = str(meta["digest"])
+        published, collected = meta.get("date"), meta.get("collected_at")
+        if not isinstance(published, datetime) or not isinstance(collected, datetime) or collected < since:
+            continue
+        feed = feeds.get(str(meta.get("feed_id")))
+        if feed is None:
+            feed = Feed(id=str(meta.get("feed_id") or "unknown"), name=str((meta.get("sources") or [""])[0]), url="")
+        old_reactions = str(meta.get("reactions") or "")
+        bookmarks = _BOOKMARKS_RE.search(old_reactions)
+        entry = FeedEntry(
+            feed=replace(feed, digest=kind),
+            title=str(meta.get("original_title") or meta.get("title") or ""),
+            link=str(meta["source_url"]),
+            published=published,
+            text="",
+            tags=[str(t) for t in meta.get("products") or []],
+            bookmarks=int(bookmarks.group(1)) if bookmarks else None,
+        )
+        title, info = entry.title, None
+        if kind == "articles":
+            info = enrich(fetcher, entry)
+            title, text = info.title or title, info.text
+            if "いいね" in old_reactions and "いいね" not in info.reactions:
+                info.reactions = old_reactions  # API から取れなかったときは前の数字を残す
+        else:
+            text = fetcher.fetch_article_text(entry.link)
+        if len(text) < MIN_REJUDGE_TEXT:
+            result.failed += 1
+            log.warning("本文を取り直せなかったので元のままにします: %s", entry.link)
+            continue
+        try:
+            raw = summarizer.summarize(title, entry.link, text, kind=kind)
+        except FatalSummaryError as e:
+            log.error("LLM 呼び出しを打ち切ります: %s", e)
+            result.aborted = True
+            break
+        except SummaryError as e:
+            result.failed += 1
+            consecutive_failures += 1
+            log.warning("要約に失敗したので元のままにします: %s (%s)", entry.link, e)
+            if consecutive_failures >= MAX_CONSECUTIVE_FAILURES:
+                log.error("%d 回続けて失敗したため、LLM 呼び出しを打ち切ります", consecutive_failures)
+                result.aborted = True
+                break
+            continue
+        consecutive_failures = 0
+
+        digest = clean_digest(kind, raw.digest, guides.topics)
+        if digest.get("level") == "skip":
+            result.not_articles += 1
+            if skip_list is not None:
+                skip_list.add(path.stem, now)
+            path.unlink()
+            log.info("技術記事ではないため削除しました: %s", entry.link)
+            continue
+        article = _article(
+            aid=path.stem,
+            entry=entry,
+            title=title,
+            info=info,
+            raw=raw,
+            digest=digest,
+            classified=classify(raw, taxonomy, context=f"({entry.link})"),
+            date=published,  # 保存先（年/月）を変えないよう、公開日は元のまま
+            collected_at=collected,
+            model=summarizer.model,
+        )
+        path.write_text(render(article), encoding="utf-8", newline="\n")
+        result.written.append(path)
     return result
 
 

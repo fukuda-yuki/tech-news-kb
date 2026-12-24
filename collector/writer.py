@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+
+import yaml
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -97,6 +99,27 @@ def ensure_section_indexes(out_dir: Path, date: datetime) -> None:
         if not index.exists():
             folder.mkdir(parents=True, exist_ok=True)
             index.write_text(f"---\ntitle: {_q(title)}\n---\n", encoding="utf-8", newline="\n")
+
+
+def read_front_matter(path: Path) -> dict | None:
+    """記事の Markdown から front matter を読む。読めなければ None。"""
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        return None
+    end = text.find("\n---\n", 4)
+    if end < 0:
+        return None
+    try:
+        data = yaml.safe_load(text[4:end])
+    except yaml.YAMLError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def article_files(out_dir: Path) -> list[Path]:
+    if not out_dir.exists():
+        return []
+    return sorted(p for p in out_dir.rglob("*.md") if not p.name.startswith("_"))
 
 
 def existing_ids(out_dir: Path) -> set[str]:

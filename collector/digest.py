@@ -18,10 +18,9 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import yaml
-
 from . import JST
 from .config import FALLBACK_TOPIC, load_digest_guides
+from .writer import article_files, read_front_matter
 
 log = logging.getLogger("collector.digest")
 
@@ -62,12 +61,8 @@ class Digest:
 
 def load_entries(articles_dir: Path) -> list[Entry]:
     entries: list[Entry] = []
-    if not articles_dir.exists():
-        return entries
-    for path in sorted(articles_dir.rglob("*.md")):
-        if path.name.startswith("_"):
-            continue
-        meta = _front_matter(path)
+    for path in article_files(articles_dir):
+        meta = read_front_matter(path)
         if not meta or not meta.get("digest") or not meta.get("source_url"):
             continue
         published = _as_date(meta.get("date"))
@@ -77,7 +72,8 @@ def load_entries(articles_dir: Path) -> list[Entry]:
         entries.append(
             Entry(
                 id=path.stem,
-                title=str(meta.get("digest_title") or meta.get("title") or "").strip(),
+                # リリースノートは一覧用の短い題名、技術記事は元の題名のまま
+                title=str(meta.get("digest_title") or meta.get("original_title") or meta.get("title") or "").strip(),
                 url=str(meta["source_url"]),
                 published=published,
                 collected=collected,
@@ -85,21 +81,6 @@ def load_entries(articles_dir: Path) -> list[Entry]:
             )
         )
     return entries
-
-
-def _front_matter(path: Path) -> dict | None:
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n"):
-        return None
-    end = text.find("\n---\n", 4)
-    if end < 0:
-        return None
-    try:
-        data = yaml.safe_load(text[4:end])
-    except yaml.YAMLError as e:
-        log.warning("front matter を読めません: %s (%s)", path, e)
-        return None
-    return data if isinstance(data, dict) else None
 
 
 def _as_date(value) -> date | None:
