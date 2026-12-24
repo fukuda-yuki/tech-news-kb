@@ -236,6 +236,9 @@ model: "claude-haiku-5-5"
 - 本文は 60,000 文字までとする。超えるときは、古い記事から順に要約を省く（技術記事は一行だけにする）。記事そのものは消さない
 - 毎回作り直すのは、今月（月初 3 日までは先月も）のリリースノートと、今週・先週の技術記事。内容が変わらなければ更新しない
 - 既存の Discussion は、タイトルと本文に埋めた目印（`<!-- tech-news-kb:... -->`）で探す。目印のないものには触らない
+- Actions のトークン（`discussions: write`）は Discussion を作成・削除できるが、本文の更新はできない（2026-12-25 に実測）。そのため内容が変わった日は、新しく作ってから古いものを消す。Discussion の番号と URL はその日に変わる
+  - コメントが付いている古い Discussion は消さずに残す
+  - 同じ Discussion を書き換え続けたいときは、Discussions を読み書きできる個人のトークンを secret の `DISCUSSIONS_TOKEN` に登録する（登録はオーナーが行う）
 - カテゴリは「Announcements」（Variables の `DISCUSSION_CATEGORY` で変えられる）
-- 通知のためのコメントは付けない
+- 通知のためのコメントは付けない。ただし作り直す方式では、新しい Discussion ができるたびに、リポジトリを Watch している人へ GitHub の通知が届く
 - `python -m collector.digest --dry-run` で、GitHub に送らず本文を `build/digest/` に書き出せる
