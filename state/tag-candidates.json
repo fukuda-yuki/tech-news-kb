@@ -1,0 +1,1402 @@
+{
+  "AI BPR": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AI Community Toolkit": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AI Customization": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AI Scan": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AI Scan for repositories": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AI クレジット使用量 REST API": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Cloud WAN": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Context Ontology Accelerator": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Direct Connect": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Fargate": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Glue Data Catalog": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Interconnect": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Lambda": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Lambda MicroVMs": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Lambda Web Functions": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Lambda durable functions": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS NAT Gateway": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Security Agent": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS Transit Gateway": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS WAF": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS プロバイダ": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Actions Runner Controller": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Actions Runner Controller (ARC)": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Agent Development Kit（ADK）": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Agent Merge": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Agent Sandbox": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Agent Skills": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Agent Substrate": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Agent View": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AgentCore Gateway": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AgentCore Identity": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Agentic Workflows": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Agents window": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon Bedrock": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon Bedrock AgentCore": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon Bedrock Knowledge Bases": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon Bedrock smart routing": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon CloudWatch Logs": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Amazon Cognito": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Android": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Android Virtual Device（AVD）": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Ansible Core": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Anthropic SDK": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Application Default Credentials（ADC）": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Assisted ツール実行許可モード": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Astro": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Azure DevOps": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "BFF": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "BigQuery": {
+    "count": 4,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Blender": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Blender MCP": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CEL": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CKA": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CKAD": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CKS": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CRI Profile": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Caddy": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CameraX": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Change Groups": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cisco DevNet Code Exchange": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cisco ISE": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Claude Analytics API": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Claude Code": {
+    "count": 3,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Claude Opus 5.6": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Claude Projects": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Claude Sonnet 5.6": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cline": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cloud MFC": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cloud Run": {
+    "count": 3,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cloud Spanner": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cloud Tasks": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CodeQL": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Codex": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CommunityToolkit.Maui.Camera": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Confluent Cloud": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot Automations": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot CLI（noninteractive）": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot Cowork": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot Fusion": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot SDK": {
+    "count": 5,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot Studio": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot code review": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot model policy": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Copilot usage metrics API": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Coruna": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CrystalDiskInfo": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CrystalDiskMark": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "CrystalMark CPUix": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cursor": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Cypress Cloud": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "DBSC": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "DFlash": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "DPoP": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "DarkSword": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Databricks": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Datadog": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Delve": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Dev Container": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Devin": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Devin Automations": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Devin Bots": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Devin Review": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Devise": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Docker": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "DuckDB": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Durable Functions": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "EDINET": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Electron": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Exastro": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Exastro AIアシスタント": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Falco": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "FastAPI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Firestore": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Fireworks AI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Flutter": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GKE Pod Snapshots": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GPT Image 2.5 Flare": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GPT-6.3 Astra": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GPT-Ada": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Gemini": {
+    "count": 3,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Gemini Decision 2": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Gemini Helium": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Git": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Git 2.98": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Apps": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub CLI": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Code Quality": {
+    "count": 4,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Copilot App": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Copilot CLI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Copilot Fusion": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Copilot app": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Desktop": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Enterprise Cloud with data residency": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Enterprise Importer": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Enterprise Server": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub MCP Server": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub MCP server": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Mobile": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Noodles": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub Secret Protection": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "GitHub コマンドパレット": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Go": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Google ADK": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Google Cloud": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Google Cloud SDK": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Grok Bot": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Harness Engineering": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Hermes Agent": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Hono": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Hono CLI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "HonoX": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Integrated Browser": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "IntelliJ IDEA": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Issue artifacts": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Issue statuses": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Issue timeline": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "JetBrains IDE": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "KCNA": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "KCSA": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Karpenter": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Keychron Assist": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Keychron Launcher": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Kimi K3": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Kimi K3.1 Pro": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Kiro": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Kubernetes": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Kurashiru AI OS": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "LINE Messaging API": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Lean": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Lean 4": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Lightdash": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Lightfield": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Lima": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "LiteLLM": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "MAI Code 2 Flash": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "MAI-Code-1.1-Flash": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Maat": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Managed Instances": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "MicroVMs": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Microsoft 365": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Microsoft 365 Copilot": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Microsoft Agent Framework": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Microsoft.Extensions.AI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Microsoft.Extensions.DataIngestion": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Microsoft.Extensions.DocumentExtraction": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Microsoft.Extensions.VectorData": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Model Context Protocol (MCP)": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Muse": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Muse Glimmer 1.5": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "NIST CSF": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "NIST SP800-53": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Network Lab MCP": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Nova": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "OAuth apps": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "OneDrive": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "OpenCode": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "OpenFGA": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Overview ページ": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Overview ページ（Pull request）": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Oxfmt": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Oxlint": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Package firewall": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Progate": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Public monitoring": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Pull request artifacts": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "PyPI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "QMK Toolbox": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Qubot": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "React Flow": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Remoco": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Ruby on Rails": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "SHA-256": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "SHA-256 Git リポジトリ": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "SMBCセーフティパス": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Sandbox Pod": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Secret Manager": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Secret Protection": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Secret Protection AI Scan": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "SharePoint": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Sidekiq": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Siemens": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "SkiaSharp": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Snowflake": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Software Factory": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Strands Agents": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Tailscale": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Temporal": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Temurin JDK": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Trello": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Trivy": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "TypeScript 7": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Uvin": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Vertex AI": {
+    "count": 2,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Visual Studio Subscription": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Visual Studio Subscription Technical Support": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Vite": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Vitest": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Void": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Waku": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Web Functions": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "WebAssembly": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Windsurf": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Xcode": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "ZXing.Net": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "actions/scaleset": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "agent-sandbox": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "agentic autofix": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "cmux": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "dbt": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "decision models": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "deepagents": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "enterprise teams mode": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "gRPC": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "gVisor": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "gcloud CLI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "ghalet": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "git worktree": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "happy-dom": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "haro": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "kaioken": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "llama.cpp": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "mspec": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "msw": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "npm": {
+    "count": 3,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "process-compose": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "reftable": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "repository boards": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "run_program": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "skills.sh": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "trusted publishing": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "tsrs": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "vCluster": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "ぴよログ": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "イイイヌコイン": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "シークレットスキャン カスタムパターン": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "マジスラ": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "三井住友銀行アプリ": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "業務改善くん": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "犬図鑑": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  }
+}

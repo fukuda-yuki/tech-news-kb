@@ -1,0 +1,32 @@
+{
+  "dotnet-blog": {
+    "since": "2026-12-18T00:26:48+09:00"
+  },
+  "github-blog": {
+    "since": "2026-12-18T00:26:48+09:00"
+  },
+  "github-changelog": {
+    "since": "2026-11-30T00:26:48+09:00"
+  },
+  "hatena-docswell": {
+    "since": "2026-12-18T00:26:48+09:00"
+  },
+  "hatena-it": {
+    "since": "2026-12-18T00:26:48+09:00"
+  },
+  "hatena-speakerdeck": {
+    "since": "2026-12-18T00:26:48+09:00"
+  },
+  "qiita-trend": {
+    "since": "2026-12-18T00:26:48+09:00"
+  },
+  "visualstudio-blog": {
+    "since": "2026-12-18T00:26:48+09:00"
+  },
+  "vscode-blog": {
+    "since": "2026-12-18T00:26:48+09:00"
+  },
+  "zenn-trend": {
+    "since": "2026-12-18T00:26:48+09:00"
+  }
+}
