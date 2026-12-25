@@ -39,6 +39,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "AI-DLC": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "AWS": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -100,6 +105,11 @@
     "last_seen": "2026-12-25"
   },
   "AWS NAT Gateway": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "AWS SDK for Go v2": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -264,12 +274,22 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "ArchUnit": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Assisted ツール実行許可モード": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Astro": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Aurora Serverless": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -430,7 +450,7 @@
     "last_seen": "2026-12-25"
   },
   "Cloud Run": {
-    "count": 3,
+    "count": 4,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -460,6 +480,11 @@
     "last_seen": "2026-12-25"
   },
   "Codex CLI": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Command Line Interface Guidelines": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1000,7 +1025,7 @@
     "last_seen": "2026-12-25"
   },
   "Lean": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -1110,7 +1135,7 @@
     "last_seen": "2026-12-25"
   },
   "Muse": {
-    "count": 2,
+    "count": 3,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
@@ -1125,6 +1150,16 @@
     "last_seen": "2026-12-25"
   },
   "NIST SP800-53": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Nablarch": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "Neon": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1159,6 +1194,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "OWASP Dependency-Check": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Ollama": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1189,6 +1229,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "OpenSSL": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Oracle Database": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1215,6 +1260,11 @@
     "last_seen": "2026-12-25"
   },
   "Package firewall": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "PlanetScale": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1255,6 +1305,11 @@
     "last_seen": "2026-12-25"
   },
   "Qwen": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "RSA": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1354,6 +1409,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "SpotBugs": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Stocktake": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1384,6 +1444,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "TiDB Cloud Starter": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
   "Trello": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1395,6 +1460,11 @@
     "last_seen": "2026-12-25"
   },
   "TypeScript 7": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "UCP（Universal Commerce Protocol）": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1510,6 +1580,11 @@
     "last_seen": "2026-12-25"
   },
   "enterprise teams mode": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "fincode byGMO": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
@@ -1640,6 +1715,11 @@
     "last_seen": "2026-12-25"
   },
   "はてなパークス": {
+    "count": 1,
+    "first_seen": "2026-12-25",
+    "last_seen": "2026-12-25"
+  },
+  "はてなブログ": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
