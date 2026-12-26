@@ -44,6 +44,16 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "AIアシスタント（Exastro）": {
+    "count": 2,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "APEX": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "AWS": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -63,6 +73,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "AWS DMS": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "AWS Direct Connect": {
     "count": 1,
@@ -194,6 +209,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "All ZOZO AI Readiness Score（AZARS）": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Amazon Bedrock": {
     "count": 2,
     "first_seen": "2026-12-25",
@@ -254,20 +274,35 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
-  "Ansible Core": {
+  "Ansible": {
     "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "Ansible Core": {
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Anthropic SDK": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Antigravity": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Application Default Credentials（ADC）": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Apps in ChatGPT": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Aqua Voice": {
     "count": 1,
@@ -289,10 +324,25 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Atlassian": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "Aurora": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Aurora Serverless": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Autonomous AI Database": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Awesome Copilot": {
     "count": 1,
@@ -314,20 +364,30 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "BigDataCloud": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "BigQuery": {
     "count": 4,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Blender": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Blender MCP": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
+  },
+  "Blood": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "CEL": {
     "count": 1,
@@ -415,9 +475,14 @@
     "last_seen": "2026-12-25"
   },
   "Claude Code": {
-    "count": 5,
+    "count": 6,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
+  },
+  "Claude Mythos": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Claude Opus 5.6": {
     "count": 1,
@@ -450,14 +515,14 @@
     "last_seen": "2026-12-25"
   },
   "Cloud Run": {
-    "count": 4,
+    "count": 5,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Cloud Spanner": {
-    "count": 2,
+    "count": 3,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Cloud Tasks": {
     "count": 1,
@@ -475,14 +540,14 @@
     "last_seen": "2026-12-25"
   },
   "Codex": {
-    "count": 2,
+    "count": 3,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Codex CLI": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Command Line Interface Guidelines": {
     "count": 1,
@@ -495,14 +560,19 @@
     "last_seen": "2026-12-25"
   },
   "Confluence": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Confluent Cloud": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Container Instances": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Copilot Automations": {
     "count": 1,
@@ -575,9 +645,9 @@
     "last_seen": "2026-12-25"
   },
   "Cursor": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Cypress Cloud": {
     "count": 1,
@@ -593,6 +663,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "DPR": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "DPoP": {
     "count": 1,
@@ -625,9 +700,9 @@
     "last_seen": "2026-12-25"
   },
   "Devin": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Devin Automations": {
     "count": 1,
@@ -675,9 +750,9 @@
     "last_seen": "2026-12-25"
   },
   "Exastro": {
-    "count": 1,
+    "count": 4,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Exastro AIアシスタント": {
     "count": 1,
@@ -704,10 +779,20 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
-  "Flutter": {
+  "Flare-On Challenge": {
     "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "Flutter": {
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
+  },
+  "G-Portal": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "GKE Pod Snapshots": {
     "count": 1,
@@ -718,6 +803,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "GPM": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "GPT Image 2.5 Flare": {
     "count": 1,
@@ -754,6 +844,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "GeoJS": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Git": {
     "count": 2,
     "first_seen": "2026-12-25",
@@ -763,6 +858,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "GitHub Agentic Workflows": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "GitHub Apps": {
     "count": 2,
@@ -859,20 +959,30 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Go 1.28": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Google ADK": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Google Cloud": {
-    "count": 2,
+    "count": 3,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "Google Cloud SDK": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Grok": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Grok Bot": {
     "count": 1,
@@ -955,9 +1065,9 @@
     "last_seen": "2026-12-25"
   },
   "Jira": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "KCNA": {
     "count": 1,
@@ -1059,6 +1169,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Luau": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "MAI Code 2 Flash": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1078,6 +1193,16 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "MapLibre": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "MariaDB": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Mastra": {
     "count": 1,
@@ -1144,6 +1269,16 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "MyBatis": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "NIST AI RMF": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "NIST CSF": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1179,6 +1314,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Nix Flakes": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Nova": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1193,6 +1333,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "OCI（Oracle Cloud Infrastructure）": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "OWASP Dependency-Check": {
     "count": 1,
@@ -1220,9 +1365,9 @@
     "last_seen": "2026-12-25"
   },
   "OpenCode": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-26"
   },
   "OpenFGA": {
     "count": 1,
@@ -1264,10 +1409,20 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Pigeon": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "PlanetScale": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Playwright": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Progate": {
     "count": 1,
@@ -1299,6 +1454,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Qiita Advent Calendar": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Qubot": {
     "count": 2,
     "first_seen": "2026-12-25",
@@ -1309,10 +1469,20 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "RFC 10017": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "RSA": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "RSpec": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Rancher Desktop": {
     "count": 1,
@@ -1329,10 +1499,30 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Renovate": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Rex": {
     "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Roblox": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "Rovo": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "Ruby 4.1": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Ruby on Rails": {
     "count": 1,
@@ -1399,6 +1589,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Slack Block Kit": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "Snowflake": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1413,6 +1608,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Spring Boot": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Stocktake": {
     "count": 1,
@@ -1444,10 +1644,25 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Testing Trophy": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "Three.js": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "TiDB Cloud Starter": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Token-Mediating Backend": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "Trello": {
     "count": 1,
@@ -1544,6 +1759,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Zarr": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "actions/scaleset": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1583,6 +1803,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "fd": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "fincode byGMO": {
     "count": 1,
@@ -1669,6 +1894,21 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "oxfmt": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "oxlint": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "percona toolkit": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "process-compose": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1689,6 +1929,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "ripgrep": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
   "run_program": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1698,6 +1943,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "three.js": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "trusted publishing": {
     "count": 1,
@@ -1713,6 +1963,16 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "vim-plug": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "zplug": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "はてなパークス": {
     "count": 1,
@@ -1738,6 +1998,16 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "デジタル庁デザインシステム": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
+  },
+  "プロパティベーステスト": {
+    "count": 1,
+    "first_seen": "2026-12-26",
+    "last_seen": "2026-12-26"
   },
   "マジスラ": {
     "count": 1,
