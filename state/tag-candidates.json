@@ -59,6 +59,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "AWS API Gateway": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "AWS CLI": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -84,6 +89,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "AWS DynamoDB": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "AWS Fargate": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -100,9 +110,9 @@
     "last_seen": "2026-12-25"
   },
   "AWS Lambda": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "AWS Lambda MicroVMs": {
     "count": 1,
@@ -169,6 +179,16 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Agent Package Manager": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Agent Registry": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Agent Sandbox": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -213,6 +233,11 @@
     "count": 1,
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
+  },
+  "All-in-One WP Migration": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Amazon Bedrock": {
     "count": 2,
@@ -265,9 +290,9 @@
     "last_seen": "2026-12-25"
   },
   "Android": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "Android Virtual Device（AVD）": {
     "count": 1,
@@ -275,9 +300,9 @@
     "last_seen": "2026-12-25"
   },
   "Ansible": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-26",
-    "last_seen": "2026-12-26"
+    "last_seen": "2026-12-27"
   },
   "Ansible Core": {
     "count": 2,
@@ -290,9 +315,14 @@
     "last_seen": "2026-12-25"
   },
   "Antigravity": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-26",
-    "last_seen": "2026-12-26"
+    "last_seen": "2026-12-27"
+  },
+  "Apache Tomcat": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Application Default Credentials（ADC）": {
     "count": 1,
@@ -329,6 +359,11 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
   },
+  "AtomVM": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Aurora": {
     "count": 1,
     "first_seen": "2026-12-26",
@@ -364,15 +399,25 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Baseten": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "BigDataCloud": {
     "count": 1,
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
   },
   "BigQuery": {
-    "count": 4,
+    "count": 5,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
+  },
+  "Blackhole p150a": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Blender": {
     "count": 2,
@@ -475,9 +520,24 @@
     "last_seen": "2026-12-25"
   },
   "Claude Code": {
-    "count": 6,
+    "count": 7,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-26"
+    "last_seen": "2026-12-27"
+  },
+  "Claude Desktop": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Claude Duet": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Claude Meetings": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Claude Mythos": {
     "count": 1,
@@ -489,10 +549,15 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Claude Project": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Claude Projects": {
-    "count": 2,
+    "count": 3,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "Claude Sonnet 5.6": {
     "count": 1,
@@ -529,10 +594,20 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Cloudflare D1": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Cloudflare Tunnel": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Cloudflare Workers": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "CodeQL": {
     "count": 3,
@@ -584,10 +659,15 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
-  "Copilot Cowork": {
+  "Copilot Cost Management API": {
     "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Copilot Cowork": {
+    "count": 3,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "Copilot Fusion": {
     "count": 1,
@@ -600,9 +680,9 @@
     "last_seen": "2026-12-25"
   },
   "Copilot Studio": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "Copilot code review": {
     "count": 1,
@@ -613,6 +693,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Copilot plugins": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Copilot usage metrics API": {
     "count": 1,
@@ -648,6 +733,11 @@
     "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-26"
+  },
+  "Cypher": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Cypress Cloud": {
     "count": 1,
@@ -688,6 +778,16 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Debian": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Delphi": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Delve": {
     "count": 1,
@@ -744,10 +844,40 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "ENDLESS PRiSMA": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "ESP-IDF": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "ESP32": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "ESP32-Ethernet-Kit v1.2": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "ESP32-S3": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Electron": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Elixir": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Exastro": {
     "count": 4,
@@ -769,6 +899,21 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Fermion Research": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Filevine": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "FireMonkey": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Firestore": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -784,15 +929,30 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
   },
+  "Flet": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Flutter": {
     "count": 2,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-26"
   },
+  "FreeBSD": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "G-Portal": {
     "count": 1,
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
+  },
+  "GENESIS（TCD）": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "GKE Pod Snapshots": {
     "count": 1,
@@ -820,19 +980,29 @@
     "last_seen": "2026-12-25"
   },
   "GPT-Ada": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "Gemini": {
     "count": 3,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Gemini CLI": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Gemini Decision 2": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Gemini Enterprise": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Gemini Helium": {
     "count": 2,
@@ -979,6 +1149,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "GraphRAG": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Grok": {
     "count": 1,
     "first_seen": "2026-12-26",
@@ -1029,10 +1204,20 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "ITパスポート": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "IXIA": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Inkling-2-Mini": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Integrated Browser": {
     "count": 1,
@@ -1079,6 +1264,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "KLayout": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Karpenter": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1099,6 +1289,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "KiCad": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Kimi K3": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1113,6 +1308,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Knowledge Compiler": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Kubernetes": {
     "count": 1,
@@ -1174,6 +1374,11 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
   },
+  "M5Stack CoreS3 LITE": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "MAI Code 2 Flash": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1214,6 +1419,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Meta Muse": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "MicroVMs": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1225,14 +1435,19 @@
     "last_seen": "2026-12-25"
   },
   "Microsoft 365 Copilot": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "Microsoft Agent Framework": {
     "count": 3,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Microsoft Graph": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Microsoft.Extensions.AI": {
     "count": 2,
@@ -1254,15 +1469,35 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Milvus": {
+    "count": 2,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Minecraft": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Model Armor": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Model Context Protocol (MCP)": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
   "Muse": {
-    "count": 3,
+    "count": 4,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
+  },
+  "Muse Gadgets": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Muse Glimmer 1.5": {
     "count": 1,
@@ -1294,6 +1529,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Neo4j": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Neon": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1303,6 +1543,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Neutrino-2": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "New Relic AI Monitoring": {
     "count": 1,
@@ -1339,10 +1584,25 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
   },
+  "OKF（Open Knowledge Format）": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "OSC 3008": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "OWASP Dependency-Check": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Obsidian": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Ollama": {
     "count": 1,
@@ -1364,6 +1624,16 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "OpenAI Live API": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "OpenAI Voyager": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "OpenCode": {
     "count": 2,
     "first_seen": "2026-12-25",
@@ -1378,6 +1648,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "OpenSUSI TR-1um": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Oracle Database": {
     "count": 1,
@@ -1404,6 +1679,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "PHP": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Package firewall": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1424,10 +1704,25 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
   },
+  "Power Automate": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Power BI": {
+    "count": 2,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Progate": {
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Project Coordinator": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Public monitoring": {
     "count": 1,
@@ -1489,6 +1784,16 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "RapidTT": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Raspberry Pi": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "React Flow": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1528,6 +1833,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Rust": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "SHA-256": {
     "count": 1,
@@ -1570,9 +1880,9 @@
     "last_seen": "2026-12-25"
   },
   "SharePoint": {
-    "count": 1,
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "Sidekiq": {
     "count": 1,
@@ -1588,6 +1898,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "Skills for Fabric": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "Slack Block Kit": {
     "count": 1,
@@ -1624,6 +1939,16 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Subversion（SVN）": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "TWSNMP FK": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Tailscale": {
     "count": 2,
     "first_seen": "2026-12-25",
@@ -1639,10 +1964,15 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
-  "Terraform": {
+  "Tenstorrent": {
     "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Terraform": {
+    "count": 2,
     "first_seen": "2026-12-25",
-    "last_seen": "2026-12-25"
+    "last_seen": "2026-12-27"
   },
   "Testing Trophy": {
     "count": 1,
@@ -1689,6 +2019,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "VPC Service Controls": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Vally": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1729,6 +2064,16 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Waveshare ESP32-S3-Touch-AMOLED": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Wear OS": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Web Functions": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1744,6 +2089,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "WordPress": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "Worktrunk": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1754,6 +2104,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "Xschem": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "ZXing.Net": {
     "count": 2,
     "first_seen": "2026-12-25",
@@ -1763,6 +2118,21 @@
     "count": 1,
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
+  },
+  "Zenoh": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "ZenohexPico": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "Zilliz Cloud": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "actions/scaleset": {
     "count": 1,
@@ -1778,6 +2148,11 @@
     "count": 1,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "belph": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "cmux": {
     "count": 1,
@@ -1864,6 +2239,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "jillclimb": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "kaioken": {
     "count": 1,
     "first_seen": "2026-12-25",
@@ -1889,10 +2269,25 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "newcomer": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "nginx": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "npm": {
     "count": 3,
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
+  },
+  "opencode": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "oxfmt": {
     "count": 1,
@@ -1908,6 +2303,16 @@
     "count": 1,
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
+  },
+  "pkg": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
+  "pkgpag": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "process-compose": {
     "count": 1,
@@ -1944,6 +2349,11 @@
     "first_seen": "2026-12-25",
     "last_seen": "2026-12-25"
   },
+  "systemd": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "three.js": {
     "count": 1,
     "first_seen": "2026-12-26",
@@ -1969,10 +2379,20 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
   },
+  "yomiyasu": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
+  },
   "zplug": {
     "count": 1,
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-26"
+  },
+  "さくらの AI Engine": {
+    "count": 1,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27"
   },
   "はてなパークス": {
     "count": 1,
